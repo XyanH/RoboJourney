@@ -9,6 +9,7 @@ site-tests/*-run.txt
 assets/video*.mp4
 
 # local debug output and working notes
+site-tests/browser-report.json
 site-tests/*.err
 site-tests/LAYOUT-PROGRESS.md
 production/poc-run.txt
