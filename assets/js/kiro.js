@@ -307,7 +307,7 @@
   // An axis pair drawn at a frame origin (world cm), rotated by angle (degrees).
   // The name is written beside each arrow tip. side (+1 or -1, or [x, y] pair) picks which side of the arrow
   // the name goes on, 40 px off the arrow, so the name clears the arm and its guides.
-  function drawFrame(ctx, P, s, origin, angle, name, side) {
+  function drawFrame(ctx, P, s, origin, angle, name, side, gap) {
     var o = P(origin.x, origin.y);
     var len = 2.6 * s;
     var a = angle * DEG;
@@ -319,14 +319,20 @@
     arrow(ctx, o[0], o[1], ye[0], ye[1], COLORS.frameY, 5, 16);
     recordStroke('frame', name + ' x', [o, xe], 10);
     recordStroke('frame', name + ' y', [o, ye], 10);
-
+    // side is +1/-1 for both names, or [sideX, sideY]. Anything other than -1 means +1.
+    // gap is the distance in px from the arrow tip to the name (default 40).
+    var sx = Array.isArray(side) ? side[0] : side;
+    var sy = Array.isArray(side) ? side[1] : side;
+    placeFrameLabel(ctx, name + ' x', xe, xd, sx === -1 ? -1 : 1, COLORS.frameX, gap);
+    placeFrameLabel(ctx, name + ' y', ye, yd, sy === -1 ? -1 : 1, COLORS.frameY, gap);
   }
 
-  function placeFrameLabel(ctx, text, tip, d, side, color) {
+  function placeFrameLabel(ctx, text, tip, d, side, color, gap) {
+    var g = gap || 40;
     var nx = -d[1];
     var ny = d[0];
-    var x = tip[0] + d[0] * 14 + nx * side * 40;
-    var y = tip[1] + d[1] * 14 + ny * side * 40;
+    var x = tip[0] + d[0] * 14 + nx * side * g;
+    var y = tip[1] + d[1] * 14 + ny * side * g;
     label(ctx, text, x, y, { align: 'center', size: 26, color: color, kind: 'label' });
   }
 
@@ -421,6 +427,7 @@
    *   bounds      world-cm rectangle for the graph paper
    *   frames      true to draw frame arrows at base, elbow and end effector
    *   frameLabelSides  one entry per frame (base, elbow, hand): +1 or -1, or [sideX, sideY] for each arrow's name (default +1)
+   *   frameLabelGap  px from each arrow tip to its name (default 40); raise it when the arm lies along an arrow
    *   angles      true to draw the theta1 and theta2 arcs
    *   trail       array of {x,y} world points drawn as a dashed path
    *   face        {blink: 0..1, talk: 0..1}
@@ -467,9 +474,10 @@
       if (recorder) recordStroke('trail', 'hand path', o.trail.map(function (pt) { return P(pt.x, pt.y); }), 4);
     }
     if (o.frames) {
-      drawFrame(ctx, P, s, { x: 0, y: 0 }, 0, '0', sides[0]);
-      drawFrame(ctx, P, s, pts.elbow, t1, '1', sides[1]);
-      drawFrame(ctx, P, s, pts.ee, t1 + t2, '2', sides[2]);
+      var gap = o.frameLabelGap || 40;
+      drawFrame(ctx, P, s, { x: 0, y: 0 }, 0, '0', sides[0], gap);
+      drawFrame(ctx, P, s, pts.elbow, t1, '1', sides[1], gap);
+      drawFrame(ctx, P, s, pts.ee, t1 + t2, '2', sides[2], gap);
     }
     if (o.angles) {
       drawAngleArc(ctx, base, 3.2 * s, 0, t1, COLORS.angle);

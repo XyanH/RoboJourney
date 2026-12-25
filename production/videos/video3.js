@@ -249,7 +249,7 @@
             html:
               '<div class="card" style="text-align:center"><span class="green">Position (6.93, 10.00) cm</span>' +
               ' · Orientation 90°</div>',
-            x: 100, y: 160, w: 640, from: 'w5',
+            x: 100, y: 110, w: 440, from: 'w5',
           },
         ],
         draw: function (c, t, T) {
@@ -338,7 +338,6 @@
             scale: 36,
             theta1: 0,
             theta2: th2,
-            frames: true,
             graph: { ticks: 'positive', bounds: { minX: -2, maxX: 17, minY: -2, maxY: 15 } },
           });
           c.countdown(180, 640, 56, 'pause');
