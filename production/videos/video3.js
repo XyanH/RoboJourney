@@ -51,7 +51,7 @@
           },
         ],
         draw: function (c) {
-          c.kiro({ ox: 520, oy: 780, scale: 40, theta1: 30, theta2: 60 });
+          c.kiro({ ox: 520, oy: 780, scale: 40, theta1: 30, theta2: 60, graph: { ticks: 'positive', bounds: { minX: -2, maxX: 12, minY: -2, maxY: 12 } } });
         },
       },
       {
@@ -82,7 +82,7 @@
         overlays: [
           {
             html: '<div class="card"><h3>Frame 0</h3>Base. Fixed to the ground.</div>',
-            x: 1080, y: 170, w: 780, from: 'f2', to: 'f3',
+            x: 1080, y: 170, w: 780, from: 'f2', to: 'f2',
           },
           {
             html:
@@ -92,11 +92,11 @@
           },
           {
             html: '<div class="card"><h3>Reference frames</h3>Each link carries its own frame.</div>',
-            x: 1080, y: 170, w: 780, from: 'f1', to: 'f2',
+            x: 1080, y: 170, w: 780, from: 'f1', to: 'f1',
           },
         ],
         draw: function (c) {
-          c.kiro({ ox: 520, oy: 780, scale: 40, theta1: 30, theta2: 60, frames: true });
+          c.kiro({ ox: 520, oy: 780, scale: 40, theta1: 30, theta2: 60, frames: true, frameLabelSides: [[1, 1], [1, -1], [1, 1]], graph: { ticks: 'positive', bounds: { minX: -2, maxX: 12, minY: -2, maxY: 12 } } });
         },
       },
       {
@@ -139,7 +139,7 @@
           },
         ],
         draw: function (c) {
-          c.kiro({ ox: 480, oy: 780, scale: 38, theta1: 30, theta2: 60, frames: true });
+          c.kiro({ ox: 480, oy: 780, scale: 38, theta1: 30, theta2: 60, frames: true, frameLabelSides: [[1, 1], [1, -1], [1, 1]], graph: { ticks: 'positive', bounds: { minX: -2, maxX: 11, minY: -2, maxY: 12 } } });
         },
       },
       {
@@ -182,25 +182,25 @@
         overlays: [
           {
             tex: '{}^{0}T_{1} = \\mathrm{Rot}(\\theta_1)\\,\\mathrm{Trans}(L_1, 0)',
-            x: 760, y: 170, w: 1100, from: 'c1', cls: 'eq',
+            x: 840, y: 170, w: 1040, from: 'c1', cls: 'eq',
           },
           {
             tex: '{}^{1}T_{2} = \\mathrm{Rot}(\\theta_2)\\,\\mathrm{Trans}(L_2, 0)',
-            x: 760, y: 330, w: 1100, from: 'c3', cls: 'eq',
+            x: 840, y: 350, w: 1040, from: 'c3', cls: 'eq',
           },
           {
             tex: '{}^{0}T_{2} = {}^{0}T_{1} \\times {}^{1}T_{2}',
-            x: 760, y: 490, w: 1100, from: 'c4', cls: 'eq',
+            x: 840, y: 530, w: 1040, from: 'c4', cls: 'eq',
           },
           {
             tex:
               '{}^{0}T_{2} = \\begin{bmatrix} \\cos(\\theta_1+\\theta_2) & -\\sin(\\theta_1+\\theta_2) & L_1\\cos\\theta_1 + L_2\\cos(\\theta_1+\\theta_2) \\\\ ' +
               '\\sin(\\theta_1+\\theta_2) & \\cos(\\theta_1+\\theta_2) & L_1\\sin\\theta_1 + L_2\\sin(\\theta_1+\\theta_2) \\\\ 0 & 0 & 1 \\end{bmatrix}',
-            x: 760, y: 640, w: 1100, from: 'c5', cls: 'eq-s',
+            x: 840, y: 700, w: 1040, from: 'c5', cls: 'eq-s',
           },
         ],
         draw: function (c) {
-          c.kiro({ ox: 380, oy: 780, scale: 36, theta1: 30, theta2: 60, frames: true });
+          c.kiro({ ox: 380, oy: 780, scale: 36, theta1: 30, theta2: 60, frames: true, frameLabelSides: [[1, 1], [1, -1], [1, 1]], graph: { ticks: 'positive', bounds: { minX: -2, maxX: 9, minY: -2, maxY: 12 } } });
         },
       },
       {
@@ -235,39 +235,33 @@
           },
           {
             tex: '{}^{0}T_{1} = \\begin{bmatrix} 0.866 & -0.5 & 6.928 \\\\ 0.5 & 0.866 & 4 \\\\ 0 & 0 & 1 \\end{bmatrix}',
-            x: 820, y: 320, w: 1040, from: 'w2', cls: 'eq-s',
+            x: 820, y: 330, w: 1040, from: 'w2', cls: 'eq-s',
           },
           {
             tex: '{}^{1}T_{2} = \\begin{bmatrix} 0.5 & -0.866 & 3 \\\\ 0.866 & 0.5 & 5.196 \\\\ 0 & 0 & 1 \\end{bmatrix}',
-            x: 820, y: 470, w: 1040, from: 'w3', cls: 'eq-s',
+            x: 820, y: 505, w: 1040, from: 'w3', cls: 'eq-s',
           },
           {
             tex: '{}^{0}T_{2} = \\begin{bmatrix} 0 & -1 & 6.928 \\\\ 1 & 0 & 10 \\\\ 0 & 0 & 1 \\end{bmatrix}',
-            x: 820, y: 620, w: 1040, from: 'w4', cls: 'eq-s',
+            x: 820, y: 700, w: 1040, from: 'w4', cls: 'eq-s',
           },
           {
             html:
               '<div class="card" style="text-align:center"><span class="green">Position (6.93, 10.00) cm</span>' +
               ' · Orientation 90°</div>',
-            x: 820, y: 760, w: 1040, from: 'w5',
+            x: 100, y: 160, w: 640, from: 'w5',
           },
         ],
         draw: function (c, t, T) {
           var K = c.K;
           var ee = K.kinematicPoints(30, 60).ee;
-          c.kiro({ ox: 380, oy: 780, scale: 36, theta1: 30, theta2: 60, frames: true, angles: true });
+          var ox = 380;
+          var oy = 780;
+          var s = 36;
+          c.kiro({ ox: ox, oy: oy, scale: s, theta1: 30, theta2: 60, frames: true, angles: true, frameLabelSides: [[1, 1], [1, -1], [1, 1]], graph: { ticks: 'positive', bounds: { minX: -2, maxX: 8, minY: -2, maxY: 12 } } });
           if (T.started('w5')) {
-            var ctx = c.ctx;
-            ctx.setLineDash([10, 9]);
-            ctx.strokeStyle = K.COLORS.endEffector;
-            ctx.lineWidth = 4;
-            ctx.beginPath();
-            ctx.moveTo(380 + ee.x * 36, 780 - ee.y * 36);
-            ctx.lineTo(380 + ee.x * 36, 780);
-            ctx.moveTo(380 + ee.x * 36, 780 - ee.y * 36);
-            ctx.lineTo(380, 780 - ee.y * 36);
-            ctx.stroke();
-            ctx.setLineDash([]);
+            c.line([[ox + ee.x * s, oy - ee.y * s], [ox + ee.x * s, oy]], { color: K.COLORS.endEffector, width: 4, dash: [10, 9], kind: 'guide', name: 'drop to x axis' });
+            c.line([[ox + ee.x * s, oy - ee.y * s], [ox, oy - ee.y * s]], { color: K.COLORS.endEffector, width: 4, dash: [10, 9], kind: 'guide', name: 'drop to y axis' });
           }
         },
       },
@@ -304,30 +298,30 @@
         overlays: [
           {
             html: '<div class="card"><h3>Kiro\'s Challenge #3</h3>Given the transformation matrix:</div>',
-            x: 1200, y: 150, w: 640, from: 'q1', to: 'exp',
+            x: 1160, y: 150, w: 700, from: 'q1', to: 'obs',
           },
           {
             tex: '{}^{0}T_{2} = \\begin{bmatrix} 0 & -1 & 8 \\\\ 1 & 0 & 6 \\\\ 0 & 0 & 1 \\end{bmatrix}',
-            x: 1200, y: 300, w: 640, from: 'q1', to: 'exp', cls: 'eq-s',
+            x: 1160, y: 380, w: 700, from: 'q1', to: 'obs', cls: 'eq-s',
           },
           {
             html:
-              '<div class="card"><div class="opt">A. Position (8, 6), orientation 0°</div>' +
-              '<div class="opt">B. Position (6, 8), orientation 90°</div>' +
-              '<div class="opt">C. Position (8, 6), orientation 90°</div></div>',
-            x: 1200, y: 470, w: 640, from: 'q2', to: 'exp',
+              '<div class="card"><div class="opt" style="font-size:30px">A. Position (8, 6), orientation 0°</div>' +
+              '<div class="opt" style="font-size:30px">B. Position (6, 8), orientation 90°</div>' +
+              '<div class="opt" style="font-size:30px">C. Position (8, 6), orientation 90°</div></div>',
+            x: 1160, y: 548, w: 700, from: 'q2', to: 'obs',
           },
           {
-            html: '<div class="card" style="border-color:#C9D6F5"><span class="purple">Pause now if you need more time.</span></div>',
-            x: 100, y: 150, w: 640, from: 'pause', to: 'obs',
+            html: '<div class="card" style="border-color:#C9D6F5;font-size:30px"><span class="purple">Pause now if you need more time.</span></div>',
+            x: 30, y: 300, w: 300, from: 'pause', to: 'obs',
           },
           {
             html: '<div class="card" style="border-color:#B9E3C6"><h3 style="color:#15803D">Answer: C</h3>Position (8, 6) cm, orientation 90°.</div>',
-            x: 1200, y: 150, w: 640, from: 'exp', to: 'app',
+            x: 1200, y: 150, w: 640, from: 'exp', to: 'exp',
           },
           {
             html: '<div class="card"><h3>Application</h3>Controllers evaluate these products<br>many times per second.</div>',
-            x: 1200, y: 150, w: 640, from: 'app', to: 'sum',
+            x: 1200, y: 150, w: 640, from: 'app', to: 'app',
           },
           {
             html:
@@ -345,9 +339,9 @@
             theta1: 0,
             theta2: th2,
             frames: true,
-            graph: { bounds: { minX: -2, maxX: 17, minY: -2, maxY: 15 } },
+            graph: { ticks: 'positive', bounds: { minX: -2, maxX: 17, minY: -2, maxY: 15 } },
           });
-          c.countdown(1560, 840, 56, 'pause');
+          c.countdown(180, 640, 56, 'pause');
         },
       },
     ],

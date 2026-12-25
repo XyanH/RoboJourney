@@ -45,12 +45,12 @@
         ],
         overlays: [
           {
-            html: '<div class="card title" style="text-align:center">How does a robot know<br>where its hand is?</div>',
-            x: 360, y: 260, w: 1200, from: 'm1', to: 'm2',
+            html: '<div class="card title" style="text-align:center;font-size:52px">How does a robot know<br>where its hand is?</div>',
+            x: 80, y: 300, w: 760, from: 'm1', to: 'm2',
           },
         ],
         draw: function (c) {
-          c.kiro({ ox: 960, oy: 780, scale: 44, theta1: 35, theta2: 30 });
+          c.kiro({ ox: 960, oy: 780, scale: 44, theta1: 35, theta2: 30, graph: { ticks: 'positive', bounds: { minX: -2, maxX: 17, minY: -2, maxY: 15 } } });
         },
       },
       {
@@ -81,11 +81,11 @@
         overlays: [
           {
             html: '<div class="card"><h3>Coordinates</h3>X across, Y up, in cm.<br>Base at (0, 0).</div>',
-            x: 1260, y: 170, w: 600, from: 'a1', to: 'a2',
+            x: 1260, y: 170, w: 600, from: 'a1', to: 'a1',
           },
           {
             html: '<div class="card"><h3>Link lengths</h3><span class="blue">Link 1 = 8 cm</span><br><span class="orange">Link 2 = 6 cm</span></div>',
-            x: 1260, y: 170, w: 600, from: 'a2', to: 'a3',
+            x: 1260, y: 170, w: 600, from: 'a2', to: 'a2',
           },
           {
             html: '<div class="card"><h3>Angles</h3>θ₁: X axis to link 1<br>θ₂: link 1 to link 2<br><span class="muted">Anticlockwise is positive</span></div>',
@@ -99,7 +99,7 @@
             scale: 40,
             theta1: 30,
             theta2: 40,
-            graph: { bounds: { minX: -2, maxX: 17, minY: -2, maxY: 15 } },
+            graph: { ticks: 'positive', bounds: { minX: -2, maxX: 17, minY: -2, maxY: 15 } },
             angles: T.started('a3'),
           });
         },
@@ -135,10 +135,7 @@
           var tip = { x: O.x + (fullTip.x - O.x) * grow, y: O.y + (fullTip.y - O.y) * grow };
 
           // Axes
-          K.arrow(ctx, O.x - 30, O.y, O.x + 640, O.y, K.COLORS.axis, 3, 18);
-          K.arrow(ctx, O.x, O.y + 30, O.x, O.y - 620, K.COLORS.axis, 3, 18);
-          c.text('X', O.x + 660, O.y + 30, { size: 28, color: K.COLORS.muted, weight: '400' });
-          c.text('Y', O.x + 16, O.y - 600, { size: 28, color: K.COLORS.muted, weight: '400' });
+          K.drawGraph(ctx, { ox: O.x, oy: O.y, scale: s, ticks: 'positive', bounds: { minX: -1, maxX: 12, minY: -1, maxY: 9 } });
 
           // Angle arc at the base
           if (grow > 0) {
@@ -147,7 +144,13 @@
             ctx.strokeStyle = K.COLORS.angle;
             ctx.lineWidth = 3;
             ctx.stroke();
-            c.text('θ = 30°', O.x + 110, O.y - 30, { size: 28, color: K.COLORS.angle });
+            var arcPts = [];
+            for (var k = 0; k <= 24; k++) {
+              var a = (-th * k) / 24;
+              arcPts.push([O.x + 90 * Math.cos(a), O.y + 90 * Math.sin(a)]);
+            }
+            K.recordStroke('arc', 'angle 30', arcPts, 3);
+            if (grow >= 1) c.text('θ = 30°', O.x + 52, O.y - 148, { size: 26, color: K.COLORS.angle });
           }
 
           // The link
@@ -158,33 +161,21 @@
           ctx.lineWidth = 1.3 * s;
           ctx.lineCap = 'round';
           ctx.stroke();
+          K.recordStroke('arm', 'link 1', [[O.x, O.y], [tip.x, tip.y]], 1.3 * s);
           ctx.beginPath();
           ctx.arc(tip.x, tip.y, 0.95 * s, 0, Math.PI * 2);
           ctx.fillStyle = K.COLORS.endEffector;
           ctx.fill();
+          K.recordStroke('arm', 'hand', [[tip.x, tip.y]], 1.9 * s);
 
-          // Right-angled triangle sides
+          // Right-angled triangle sides, with their names beside them, clear of the axis numbers
           if (T.started('s3') && grow >= 1) {
-            ctx.setLineDash([12, 10]);
-            ctx.beginPath();
-            ctx.moveTo(fullTip.x, fullTip.y);
-            ctx.lineTo(fullTip.x, O.y);
-            ctx.strokeStyle = K.COLORS.muted;
-            ctx.lineWidth = 4;
-            ctx.stroke();
-            ctx.setLineDash([]);
-            c.text('x', fullTip.x, O.y + 40, { align: 'center', size: 30, color: K.COLORS.ink });
+            c.line([[fullTip.x, fullTip.y], [fullTip.x, O.y]], { color: K.COLORS.muted, width: 4, dash: [12, 10], kind: 'guide', name: 'x side' });
+            c.text('x', fullTip.x + 26, (fullTip.y + O.y) / 2, { align: 'left', size: 30, color: K.COLORS.ink });
           }
           if (T.started('s4') && grow >= 1) {
-            ctx.beginPath();
-            ctx.setLineDash([12, 10]);
-            ctx.moveTo(fullTip.x, fullTip.y);
-            ctx.lineTo(O.x, fullTip.y);
-            ctx.strokeStyle = K.COLORS.muted;
-            ctx.lineWidth = 4;
-            ctx.stroke();
-            ctx.setLineDash([]);
-            c.text('y', O.x - 30, fullTip.y, { align: 'right', size: 30, color: K.COLORS.ink });
+            c.line([[fullTip.x, fullTip.y], [O.x, fullTip.y]], { color: K.COLORS.muted, width: 4, dash: [12, 10], kind: 'guide', name: 'y side' });
+            c.text('y', (O.x + fullTip.x) / 2, fullTip.y - 28, { align: 'center', size: 30, color: K.COLORS.ink });
           }
         },
       },
@@ -215,7 +206,7 @@
         overlays: [
           {
             html: '<div class="card"><h3>Link 2 direction</h3>θ₁ + θ₂ from the X axis</div>',
-            x: 1120, y: 170, w: 740, from: 't2', to: 't3',
+            x: 1120, y: 170, w: 740, from: 't2', to: 't2',
           },
           {
             tex: 'x = L_1\\cos\\theta_1 + L_2\\cos(\\theta_1 + \\theta_2)',
@@ -231,7 +222,7 @@
           },
         ],
         draw: function (c, t, T) {
-          c.kiro({ ox: 460, oy: 800, scale: 40, theta1: 35, theta2: 50, angles: true });
+          c.kiro({ ox: 400, oy: 800, scale: 40, theta1: 35, theta2: 50, angles: true, graph: { ticks: 'positive', bounds: { minX: -2, maxX: 15, minY: -2, maxY: 15 } } });
         },
       },
       {
@@ -266,11 +257,11 @@
           },
           {
             tex: 'x = 8\\cos 30^\\circ + 6\\cos 90^\\circ = 6.93',
-            x: 1080, y: 380, w: 780, from: 'w3', cls: 'eq',
+            x: 1080, y: 420, w: 780, from: 'w3', cls: 'eq',
           },
           {
             tex: 'y = 8\\sin 30^\\circ + 6\\sin 90^\\circ = 10.00',
-            x: 1080, y: 530, w: 780, from: 'w4', cls: 'eq',
+            x: 1080, y: 560, w: 780, from: 'w4', cls: 'eq',
           },
           {
             html: '<div class="card" style="text-align:center"><span class="green">Hand at (6.93, 10.00) cm</span><br>Orientation 90°</div>',
@@ -284,7 +275,7 @@
           var s = 40;
           var ee = K.kinematicPoints(30, 60).ee;
           var show = T.started('w5');
-          c.kiro({ ox: O.x, oy: O.y, scale: s, theta1: 30, theta2: 60, angles: true });
+          c.kiro({ ox: O.x, oy: O.y, scale: s, theta1: 30, theta2: 60, angles: true, graph: { ticks: 'positive', bounds: { minX: -2, maxX: 12, minY: -2, maxY: 12 } } });
           if (show) {
             // Drop lines from the hand to both axes, showing the x and y values.
             ctx.setLineDash([10, 9]);
@@ -333,7 +324,7 @@
               'Where is the end effector?<br>' +
               '<div class="opt">A. (14, 0) cm</div><div class="opt">B. (8, 6) cm</div>' +
               '<div class="opt">C. (6, 8) cm</div><div class="opt">D. (0, 14) cm</div></div>',
-            x: 1260, y: 150, w: 600, from: 'q', to: 'exp',
+            x: 1260, y: 150, w: 600, from: 'q', to: 'obs',
           },
           {
             html: '<div class="card" style="border-color:#B9E3C6"><span class="purple">Pause now if you need more time.</span></div>',
@@ -341,7 +332,7 @@
           },
           {
             html: '<div class="card" style="border-color:#B9E3C6"><h3 style="color:#15803D">Answer: B</h3>Hand at (8, 6) cm.<br>Link 1 along X, link 2 up Y.</div>',
-            x: 1260, y: 150, w: 600, from: 'exp', to: 'sum1',
+            x: 1260, y: 150, w: 600, from: 'exp', to: 'exp',
           },
           {
             html: '<div class="card"><h3>Summary</h3>Joint angles in, hand position out.<br>Sine and cosine for each link.<br>Angles are anticlockwise.</div>',
@@ -357,9 +348,9 @@
             scale: 40,
             theta1: 0,
             theta2: T.started('obs') ? th2 : 0,
-            graph: { bounds: { minX: -2, maxX: 17, minY: -2, maxY: 15 } },
+            graph: { ticks: 'positive', bounds: { minX: -2, maxX: 17, minY: -2, maxY: 15 } },
           });
-          c.countdown(1560, 760, 70, 'pause');
+          c.countdown(1560, 815, 56, 'pause');
         },
       },
     ],

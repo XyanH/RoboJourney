@@ -13,6 +13,17 @@ Updated: 2026-12-25 ~17:00 local. Owner of this file: the render worker.
 - Watchdog added to production/build/render.js: each draw, screenshot and ffmpeg drain must finish within 10 s; fps over any 20 s window must stay at or above 3; the error names the video, scene and time into the scene; a failed run kills ffmpeg and deletes the partial MP4. Tested both abort paths with tight limits (frame limit and fps window). Both aborted within seconds with a clear message and no partial file.
 - Removed test output (poc3-timing.mp4 and logs) and the temporary profiler.
 
+## Layout fixes (subtitle zone, overlap check, axes)
+- Subtitle safe area: content stays above y = 897 px (the measured two-line subtitle box, plus 16 px). `stage.js` measures it at start-up. The header (0 to 84 px) is also reserved.
+- Overlap check: `npm run overlap` (production/build/overlap-check.js). It samples each scene several times, asks the stage page for the boxes and lines it paints, and fails on: content in the subtitle zone or header; overlay or card overlaps; labels overlapping labels or lines (arm, frame arrows, angle arcs, guides, trails, axes). Result: 0 issues on videos 1, 2 and 3. Report: production/out/overlap-report.json (includes overlay boxes per scene).
+- kiro.js: tick labels move off the base body and cover negative ticks; axis titles sit beside the arrow tips; frame names sit 40 px off their arrow (per-arrow side via `frameLabelSides`); recorder (`setBoxRecorder`) is off by default, so the website records nothing. `ticks: 'positive'` option for video graphs.
+- Videos 2 and 3: cm graph paper on every scene that draws the arm. Overlay windows fixed where they overlapped (a `to` item ends at that item's end).
+- Video 3 frame labels: "0 x" and "2 y" clear the arc and the green guide.
+- Narration unchanged (npm run narration-status: 102 lines, 0 uncached).
+- Check frames regenerated: production/checks/video1-parts.png, video1-challenge.png, video2-worked.png, video2-challenge.png, video3-worked.png, video3-challenge.png.
+- Scripts, storyboards and PDFs regenerated (npm run docs).
+- Not done: assets/video1-3.mp4 still show the old layout. They need the full render.
+
 ## Next
 1. If the slowdown returns, the watchdog stops the run and names the step. Check the step timings in the log (draw, screenshot, ffmpeg) first.
 2. Still to do: subtitle-zone check (video 1 and 2), overlap and label fixes in video 3, graph axes, re-render (see the list above).

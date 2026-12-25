@@ -41,7 +41,7 @@
   };
 
   // Gap kept between a tick label and the base body, in pixels.
-  var DISK_MARGIN = 2;
+  var DISK_MARGIN = 8;
 
   var recorder = null;
 
@@ -264,10 +264,10 @@
     function clearOfDisk(box) {
       return !disk || !rectHitsDisk(box, disk.x, disk.y, disk.r);
     }
-    var xSteps = [1.5 * s0, 2.1 * s0];
+    var xSteps = [1.6 * s0, 1.9 * s0];
     // Ticks sit at every even value inside the bounds, negative ones included, so a centred origin is labelled too.
     for (x = firstEven(b.minX); x <= b.maxX; x += 2) {
-      if (x === 0) continue;
+      if (x === 0 || (x < 0 && o.ticks === 'positive')) continue;
       p = P(x, 0);
       if (p[0] > W - 30 || p[0] < 30) continue; // would be cut off at the canvas edge
       var at = null;
@@ -280,7 +280,7 @@
     }
     var ySteps = [0.7 * s0, 1.3 * s0, 1.9 * s0];
     for (y = firstEven(b.minY); y <= b.maxY; y += 2) {
-      if (y === 0) continue;
+      if (y === 0 || (y < 0 && o.ticks === 'positive')) continue;
       p = P(0, y);
       if (p[1] < 40 || p[1] > H - 40) continue; // would be cut off at the top or bottom edge
       var at2 = null;
@@ -299,7 +299,7 @@
     var s = o.scale || 40;
     var ox = o.ox || 0;
     var oy = o.oy || 0;
-    drawGraph(ctx, { bounds: o.bounds, scale: s, disk: o.disk || null }, function (x, y) {
+    drawGraph(ctx, { bounds: o.bounds, scale: s, disk: o.disk || null, ticks: o.ticks }, function (x, y) {
       return [ox + x * s, oy - y * s];
     });
   }
@@ -447,6 +447,7 @@
       var g = typeof o.graph === 'object' ? o.graph : {};
       drawGraph(ctx, {
         bounds: g.bounds || o.bounds,
+        ticks: g.ticks,
         scale: s,
         disk: { x: base[0], y: base[1], r: 1.98 * s + DISK_MARGIN }
       }, P);
