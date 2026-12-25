@@ -7,3 +7,12 @@ site-tests/*.jsonl
 site-tests/*-run.txt
 # videos are committed once final, to keep history small
 assets/video*.mp4
+
+# local debug output and working notes
+site-tests/*.err
+site-tests/LAYOUT-PROGRESS.md
+production/poc-run.txt
+production/scratch/
+production/checks/
+production/PROGRESS.md
+RUN-ON-PC.md
