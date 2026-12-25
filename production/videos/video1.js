@@ -139,11 +139,11 @@
         overlays: [
           {
             html: '<div class="card title" style="text-align:center">Meet Kiro</div>',
-            x: 660, y: 150, w: 600, from: 'i1', to: 'i2',
+            x: 800, y: 150, w: 560, from: 'i1', to: 'i2',
           },
           {
             html: '<div class="card"><h3>Three chapters</h3>1. Discover: how the arm moves<br>2. Calculate: where the hand is<br>3. Understand: the maths</div>',
-            x: 1300, y: 130, w: 560, from: 'i4',
+            x: 20, y: 130, w: 720, from: 'i4',
           },
         ],
         draw: function (c, t) {
@@ -217,7 +217,7 @@
               '<div class="row">Elbow = <span class="orange">joint 2</span></div>' +
               '<div class="row">Forearm = <span class="orange">link 2</span></div>' +
               '<div class="row">Hand = <span class="green">end effector</span></div></div>',
-            x: 1200, y: 170, w: 640, from: 'p4',
+            x: 1300, y: 170, w: 580, from: 'p4',
           },
         ],
         draw: function (c, t, T) {
@@ -232,11 +232,14 @@
           }
           c.kiro({ ox: ox, oy: oy, scale: s, theta1: th1, theta2: th2 });
           var labels = [];
-          if (T.started('p1')) labels.push({ at: P(0, -2.6), text: 'Base', align: 'center' });
-          if (T.started('p2')) labels.push({ at: P(4.2 * Math.cos(th1 * D) - 1.2, 4.2 * Math.sin(th1 * D) + 0.8), text: 'Link 1', align: 'left' });
-          if (T.started('p3')) labels.push({ at: P(pts.elbow.x + 0.9, pts.elbow.y + 1.3), text: 'Joint 2', align: 'left' });
-          if (T.started('p2')) labels.push({ at: P(pts.elbow.x + 2.4, pts.elbow.y - 0.6), text: 'Link 2', align: 'left' });
-          if (T.started('p3')) labels.push({ at: P(pts.ee.x + 1.4, pts.ee.y + 0.2), text: 'End effector', align: 'left' });
+          var elbowPx = P(pts.elbow.x, pts.elbow.y);
+          var eePx = P(pts.ee.x, pts.ee.y);
+          var basePx = P(0, 0);
+          if (T.started('p1')) labels.push({ at: [ox - 2.75 * s, oy - 0.45 * s], text: 'Base', align: 'right' });
+          if (T.started('p2')) labels.push({ at: [(basePx[0] + elbowPx[0]) / 2 - 50, (basePx[1] + elbowPx[1]) / 2 - 86], text: 'Link 1', align: 'center' });
+          if (T.started('p3')) labels.push({ at: [elbowPx[0] - 40, elbowPx[1] - 80], text: 'Joint 2', align: 'right' });
+          if (T.started('p2')) labels.push({ at: [(elbowPx[0] + eePx[0]) / 2 + 90, (elbowPx[1] + eePx[1]) / 2 + 26], text: 'Link 2', align: 'center' });
+          if (T.started('p3')) labels.push({ at: [eePx[0] - 60, eePx[1] - 80], text: 'End effector', align: 'right' });
           labels.forEach(function (l) {
             c.text(l.text, l.at[0], l.at[1], { align: l.align, size: 32, color: c.K.COLORS.ink });
           });
@@ -258,11 +261,11 @@
         overlays: [
           {
             html: '<div class="card"><h3>Shoulder turns</h3>Joint 1 moves the whole arm.</div>',
-            x: 1240, y: 170, w: 620, from: 'mv1', to: 'mv3',
+            x: 1240, y: 170, w: 620, from: 'mv1', to: 'mv2b',
           },
           {
             html: '<div class="card"><h3>Elbow turns</h3>Joint 2 moves only the forearm.</div>',
-            x: 1240, y: 170, w: 620, from: 'mv3', to: 'mv4',
+            x: 1240, y: 170, w: 620, from: 'mv3', to: 'mv3b',
           },
           {
             html: '<div class="card"><h3>The hand</h3>Its path is the dashed line.</div>',
@@ -321,11 +324,11 @@
               'Which joint should Kiro rotate to move only its forearm?' +
               '<div class="opt">A. Shoulder joint</div><div class="opt">B. Elbow joint</div>' +
               '<div class="opt">C. Both joints</div></div>',
-            x: 1200, y: 150, w: 640, from: 'ch1', to: 'exp',
+            x: 1200, y: 150, w: 640, from: 'ch1', to: 'obs',
           },
           {
             html: '<div class="card" style="border-color:#C9D6F5"><span class="purple">Pause now if you need more time.</span></div>',
-            x: 1200, y: 640, w: 640, from: 'pause', to: 'obs_s',
+            x: 1200, y: 560, w: 640, from: 'pause', to: 'obs_s',
           },
           {
             html: '<div class="card" style="border-color:#B9E3C6"><h3 style="color:#15803D">Answer: B, the elbow joint</h3>Only the forearm swings.</div>',
@@ -358,7 +361,7 @@
               '<div class="row"> Base, links, joints, end effector</div>' +
               '<div class="row"> A joint moves everything after it</div>' +
               '<div class="row"> Joint angles set the hand position</div></div>',
-            x: 1200, y: 170, w: 640, from: 'sm1', to: 'sm4',
+            x: 1200, y: 170, w: 640, from: 'sm1', to: 'sm3',
           },
           {
             html: '<div class="card title" style="text-align:center;border-color:#C9D6F5">Next: Video 2, Calculate</div>',

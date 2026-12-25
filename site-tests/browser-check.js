@@ -224,6 +224,128 @@ async function checkLayout(browser, vp, scale) {
   problems.forEach((p) => fail('layout ' + label + ': ' + p));
 }
 
+// Arm inside the view. Sweeps shoulder and elbow over -180..180 in 30 degree steps, plus the owner's
+// -64/60 pose, and checks in canvas pixels that every joint and the hand, and every shape kiro.js
+// draws (via Kiro.setBoxRecorder), stays at least 4 px inside the canvas.
+// which 'sim' runs the simulator at level 3 (frames on, the widest drawing); 'challenge' runs the
+// mini challenge canvas on video 1.
+const SWEEP_POSES = (() => {
+  const steps = [];
+  for (let a = -180; a <= 180; a += 30) steps.push(a);
+  const out = [];
+  for (const a of steps) for (const b of steps) out.push([a, b]);
+  out.push([-64, 60], [30, 60], [180, 0], [-90, -90]);
+  return out;
+})();
+
+async function checkArmInView(ctx, which) {
+  const problems = [];
+  const page = await openPage(ctx, which === 'sim' ? 'simulator/index.html' : 'video/1/index.html', problems);
+  const res = await page.evaluate(({ poses, which }) => {
+    const K = window.Kiro;
+    const M = 4;
+    const rec = [];
+    K.setBoxRecorder(rec);
+    const setNum = (el, v) => { el.value = String(v); el.dispatchEvent(new Event('change')); };
+    let S, rad, toPixel, draw;
+    if (which === 'sim') {
+      const view = window.RJSim.view;
+      S = view.size;
+      rad = 1.1 * view.scale;
+      toPixel = view.toPixel;
+      const sim = document.querySelector('[data-fk-sim]');
+      sim.querySelector('input[type=radio][value="3"]').click();
+      const t1n = sim.querySelector('.joint-t1 input.angle-num');
+      const t2n = sim.querySelector('.joint-t2 input.angle-num');
+      draw = (a, b) => { setNum(t1n, a); setNum(t2n, b); };
+    } else {
+      const v = window.RJChallenges.view;
+      S = v.W;
+      rad = 1.1 * v.SCALE;
+      toPixel = (x, y) => [v.OX + x * v.SCALE, v.OY - y * v.SCALE];
+      const off = document.createElement('canvas');
+      off.width = v.W; off.height = v.H;
+      const octx = off.getContext('2d');
+      draw = (a, b) => K.drawKiro(octx, { ox: v.OX, oy: v.OY, scale: v.SCALE, theta1: a, theta2: b, face: {} });
+    }
+    const bad = [];
+    let worst = Infinity;
+    let checks = 0;
+    let cur = null;
+    function check(x0, y0, x1, y1, what) {
+      checks++;
+      const mg = Math.min(x0, y0, S - x1, S - y1);
+      if (mg < worst) worst = mg;
+      if (mg < M) bad.push({ pose: cur, what: what, margin: Math.round(mg * 10) / 10 });
+    }
+    for (const [a, b] of poses) {
+      cur = [a, b];
+      rec.length = 0;
+      draw(a, b);
+      const P = K.kinematicPoints(a, b);
+      const joints = { base: P.base, elbow: P.elbow, hand: P.ee };
+      for (const name of Object.keys(joints)) {
+        const [x, y] = toPixel(joints[name].x, joints[name].y);
+        check(x - rad, y - rad, x + rad, y + rad, 'joint ' + name);
+      }
+      for (const r of rec) {
+        if (r.type === 'rect') {
+          check(r.x0, r.y0, r.x1, r.y1, r.kind + ' "' + r.name + '"');
+        } else {
+          const h = (r.w || 0) / 2;
+          for (const [x, y] of r.pts) check(x - h, y - h, x + h, y + h, r.kind + ' "' + r.name + '"');
+        }
+      }
+    }
+    K.setBoxRecorder(null);
+    return { poses: poses.length, checks: checks, worstMarginPx: Math.round(worst * 10) / 10, bad: bad.slice(0, 20), badCount: bad.length };
+  }, { poses: SWEEP_POSES, which: which });
+
+  report.arm = report.arm || {};
+  report.arm[which] = res;
+  if (res.badCount) fail('arm leaves the ' + which + ' canvas at ' + res.badCount + ' checks, first: ' + JSON.stringify(res.bad[0]));
+  if (res.worstMarginPx < 4) fail('arm margin below 4 px for ' + which + ': ' + res.worstMarginPx);
+  if (problems.length) problems.forEach((p) => fail('arm check ' + which + ': ' + p));
+  await page.close();
+}
+
+// Screenshots at 1280x720, device scale 1.25: the four poses the owner asked for, at level 1 and level 3.
+async function shotViewPoses(browser) {
+  const dir = path.join(SHOTS, 'view');
+  fs.mkdirSync(dir, { recursive: true });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.25 });
+  const problems = [];
+  try {
+    const page = await openPage(ctx, 'simulator/index.html', problems);
+    const sim = page.locator('[data-fk-sim]');
+    const t1Num = sim.locator('.joint-t1 input.angle-num');
+    const t2Num = sim.locator('.joint-t2 input.angle-num');
+    const poses = [[-64, 60], [180, 0], [-90, -90], [30, 60]];
+    const shots = [];
+    for (const level of ['1', '3']) {
+      await sim.locator('input[type=radio][value="' + level + '"]').check({ timeout: 5000 });
+      for (const [a, b] of poses) {
+        await setNumber(t1Num, a);
+        await setNumber(t2Num, b);
+        await page.waitForTimeout(120);
+        const file = path.join(dir, 'L' + level + '-t1-' + a + '-t2-' + b + '.png');
+        await sim.locator('canvas').first().screenshot({ path: file, timeout: 15000 });
+        shots.push(path.relative(ROOT, file));
+        if (a === 30 && b === 60 && level === '1') {
+          const text = (await sim.locator('.readout').innerText()).replace(/\s+/g, ' ');
+          report.standardReadoutAfterFix = text;
+          if (!text.includes('(6.93, 10.00) cm')) fail('readout at 30/60 after the view change: ' + text);
+        }
+      }
+    }
+    report.viewShots = shots;
+    if (problems.length) problems.forEach((p) => fail('view shots: ' + p));
+    await page.close();
+  } finally {
+    await ctx.close();
+  }
+}
+
 async function main() {
   fs.mkdirSync(SHOTS, { recursive: true });
   const browser = await chromium.launch();
@@ -260,7 +382,11 @@ async function main() {
     const desk = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
     await checkSimulator(desk);
     for (const level of [1, 2, 3]) await checkChallenges(desk, level);
+    await checkArmInView(desk, 'sim');
+    await checkArmInView(desk, 'challenge');
     await desk.close();
+
+    await shotViewPoses(browser);
 
     for (const vp of LAYOUT_VIEWPORTS) {
       for (const scale of LAYOUT_SCALES) {

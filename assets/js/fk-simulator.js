@@ -20,9 +20,16 @@
 })(typeof window !== 'undefined' ? window : globalThis, function (K, C, root) {
   'use strict';
 
-  var SIZE = 600;
-  var BOUNDS = { minX: -4, maxX: 18, minY: -4, maxY: 18 };
-  var SCALE = SIZE / 22;             // px per cm; BOUNDS span 22 cm
+  var SIZE = 600;                    // logical canvas size; the backing store is this x devicePixelRatio
+  // The base sits at the canvas centre and the view spans +/-18 cm. The arm reaches 14 cm, and the
+  // level 3 frame arrows at the hand reach 16.6 cm, so the view must be wider than the reach.
+  var VIEW_HALF_CM = 18;
+  var ORIGIN = SIZE / 2;             // canvas pixel of the base (world 0, 0)
+  var SCALE = SIZE / (2 * VIEW_HALF_CM); // px per cm
+  var REACH_CM = 14;                 // L1 8 + L2 6
+  var AXIS_CM = 17;                  // axis arrows run to here
+  var TICK_CM = [-16, -12, -8, -4, 4, 8, 12, 16];
+  var GRID_STEP_CM = 2;
   var TRAIL_MAX = 150;
   var counter = 0;
 
@@ -146,21 +153,67 @@
     }
   }
 
-  // Wraps the 2D context so kiro.js sees the canvas as SIZE x SIZE. kiro.js uses canvas.width and
-  // canvas.height to decide which tick labels fit, and those checks are in SIZE units.
-  function drawingView(raw) {
-    var view = { width: SIZE, height: SIZE };
-    return new Proxy(raw, {
-      get: function (target, key) {
-        if (key === 'canvas') return view;
-        var v = target[key];
-        return typeof v === 'function' ? v.bind(target) : v;
-      },
-      set: function (target, key, value) {
-        target[key] = value;
-        return true;
-      }
+  // World cm to canvas pixels in SIZE units. Same mapping kiro.js uses for the arm (ox, oy, scale).
+  function toPixel(x, y) {
+    return [ORIGIN + x * SCALE, ORIGIN - y * SCALE];
+  }
+
+  function segment(ctx, p, q, color, width) {
+    ctx.beginPath();
+    ctx.moveTo(p[0], p[1]);
+    ctx.lineTo(q[0], q[1]);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+
+  // Graph paper, the reach circle, both axes across the whole view, and tick labels on both sides
+  // of zero. kiro.js's own graph only labels positive ticks, so the simulator draws the graph itself
+  // and asks kiro.js for the arm only (drawKiro with no graph option).
+  function drawWorkspace(ctx) {
+    var v, p, q, text, r, ang, pt;
+    var muted = K.COLORS.muted;
+    var lim = VIEW_HALF_CM;
+
+    for (v = -16; v <= 16; v += GRID_STEP_CM) {
+      segment(ctx, toPixel(v, -lim), toPixel(v, lim), K.COLORS.grid, 1);
+      segment(ctx, toPixel(-lim, v), toPixel(lim, v), K.COLORS.grid, 1);
+    }
+
+    // Reach: every point the hand can reach is inside this circle.
+    ctx.beginPath();
+    ctx.arc(ORIGIN, ORIGIN, REACH_CM * SCALE, 0, Math.PI * 2);
+    ctx.setLineDash([8, 8]);
+    ctx.strokeStyle = muted;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ang = -60 * K.DEG;
+    r = REACH_CM * SCALE + 10;
+    pt = [ORIGIN + r * Math.cos(ang), ORIGIN - r * Math.sin(ang)];
+    K.label(ctx, 'reach 14 cm', pt[0], pt[1], { align: 'left', size: 22, color: muted, weight: '400', kind: 'axis-label' });
+
+    p = toPixel(-AXIS_CM, 0);
+    q = toPixel(AXIS_CM, 0);
+    K.arrow(ctx, p[0], p[1], q[0], q[1], K.COLORS.axis, 3, 14);
+    p = toPixel(0, -AXIS_CM);
+    q = toPixel(0, AXIS_CM);
+    K.arrow(ctx, p[0], p[1], q[0], q[1], K.COLORS.axis, 3, 14);
+
+    TICK_CM.forEach(function (t) {
+      text = t < 0 ? '\u2212' + (-t) : String(t);
+      p = toPixel(t, 0);
+      segment(ctx, [p[0], p[1] - 5], [p[0], p[1] + 5], K.COLORS.axis, 2);
+      K.label(ctx, text, p[0], p[1] + 20, { align: 'center', size: 22, color: muted, weight: '400', kind: 'axis-label' });
+      p = toPixel(0, t);
+      segment(ctx, [p[0] - 5, p[1]], [p[0] + 5, p[1]], K.COLORS.axis, 2);
+      K.label(ctx, text, p[0] - 14, p[1], { align: 'right', size: 22, color: muted, weight: '400', kind: 'axis-label' });
     });
+
+    p = toPixel(AXIS_CM, 0);
+    K.label(ctx, 'x (cm)', p[0] - 2, p[1] - 18, { align: 'right', size: 24, color: muted, weight: '400', kind: 'axis-label' });
+    p = toPixel(0, AXIS_CM);
+    K.label(ctx, 'y (cm)', p[0] + 12, p[1] + 6, { align: 'left', size: 24, color: muted, weight: '400', kind: 'axis-label' });
   }
 
   function joint(id, key, title, help) {
@@ -217,7 +270,7 @@
 
     var canvas = el.querySelector('canvas');
     var rawCtx = canvas.getContext('2d');
-    var ctx = drawingView(rawCtx);
+    var ctx = rawCtx;
     var backingPx = 0;
     var readout = el.querySelector('.readout');
     var note = el.querySelector('.sim-note');
@@ -255,13 +308,13 @@
     function render() {
       var h = handPoint();
       ctx.clearRect(0, 0, SIZE, SIZE);
+      drawWorkspace(ctx);
       K.drawKiro(ctx, {
-        ox: -BOUNDS.minX * SCALE,
-        oy: BOUNDS.maxY * SCALE,
+        ox: ORIGIN,
+        oy: ORIGIN,
         scale: SCALE,
         theta1: st.t1,
         theta2: st.t2,
-        graph: { bounds: BOUNDS },
         frames: st.level === 3,
         trail: st.level === 1 ? st.trail : null,
         face: {}
@@ -373,6 +426,14 @@
   return {
     mount: mount,
     PRESETS: PRESETS,
-    describePosition: describePosition
+    describePosition: describePosition,
+    view: {
+      size: SIZE,
+      origin: ORIGIN,
+      scale: SCALE,
+      halfCm: VIEW_HALF_CM,
+      reachCm: REACH_CM,
+      toPixel: toPixel
+    }
   };
 });

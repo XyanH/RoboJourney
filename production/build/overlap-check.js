@@ -35,23 +35,25 @@ function boxesTouch(a, b, pad = 0) {
 // True when any point of the stroke lies inside the box grown by half the stroke width and pad.
 function strokeTouches(s, box, pad = 0) {
   const grow = s.w / 2 + pad;
-  const x0 = box.x0 - grow;
-  const x1 = box.x1 + grow;
-  const y0 = box.y0 - grow;
-  const y1 = box.y1 + grow;
-  const inside = (x, y) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
+  // Distance from a point to the box (0 inside), so corners are measured as true distances.
+  const near = (x, y) => Math.hypot(Math.max(box.x0 - x, 0, x - box.x1), Math.max(box.y0 - y, 0, y - box.y1)) <= grow;
   const pts = s.pts;
-  if (pts.length === 1) return inside(pts[0][0], pts[0][1]);
+  if (pts.length === 1) return near(pts[0][0], pts[0][1]);
   for (let i = 0; i < pts.length - 1; i++) {
     const [ax, ay] = pts[i];
     const [bx, by] = pts[i + 1];
     const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 1.5));
     for (let k = 0; k <= n; k++) {
       const f = k / n;
-      if (inside(ax + (bx - ax) * f, ay + (by - ay) * f)) return true;
+      if (near(ax + (bx - ax) * f, ay + (by - ay) * f)) return true;
     }
   }
   return false;
+}
+
+function geoOf(s) {
+  const b = boundsOf(s);
+  return `[${[b.x0, b.y0, b.x1, b.y1].map(Math.round).join(',')}]`;
 }
 
 function nameOf(s) {
@@ -85,13 +87,13 @@ function checkFrame(data) {
       const bLine = B.type === 'stroke' && LINE_KINDS.has(B.kind);
 
       if (boxesTouch(ab, bb) && ((aBox && (bBox || bLab)) || (bBox && aLab))) {
-        issues.push({ rule: 'box overlap', a: nameOf(A), b: nameOf(B) });
+        issues.push({ rule: 'box overlap', a: nameOf(A), b: nameOf(B), ga: geoOf(A), gb: geoOf(B) });
       }
-      if (aBox && bLine && strokeTouches(B, ab)) issues.push({ rule: 'box over line', a: nameOf(A), b: nameOf(B) });
-      if (bBox && aLine && strokeTouches(A, bb)) issues.push({ rule: 'box over line', a: nameOf(B), b: nameOf(A) });
-      if (aLab && bLab && boxesTouch(ab, bb, 1)) issues.push({ rule: 'label overlap', a: nameOf(A), b: nameOf(B) });
-      if (aLab && bLine && strokeTouches(B, ab, 3)) issues.push({ rule: 'label on line', a: nameOf(A), b: nameOf(B) });
-      if (bLab && aLine && strokeTouches(A, bb, 3)) issues.push({ rule: 'label on line', a: nameOf(B), b: nameOf(A) });
+      if (aBox && bLine && strokeTouches(B, ab)) issues.push({ rule: 'box over line', a: nameOf(A), b: nameOf(B), ga: geoOf(A), gb: geoOf(B) });
+      if (bBox && aLine && strokeTouches(A, bb)) issues.push({ rule: 'box over line', a: nameOf(B), b: nameOf(A), ga: geoOf(B), gb: geoOf(A) });
+      if (aLab && bLab && boxesTouch(ab, bb, 1)) issues.push({ rule: 'label overlap', a: nameOf(A), b: nameOf(B), ga: geoOf(A), gb: geoOf(B) });
+      if (aLab && bLine && strokeTouches(B, ab, 3)) issues.push({ rule: 'label on line', a: nameOf(A), b: nameOf(B), ga: geoOf(A), gb: geoOf(B) });
+      if (bLab && aLine && strokeTouches(A, bb, 3)) issues.push({ rule: 'label on line', a: nameOf(B), b: nameOf(A), ga: geoOf(B), gb: geoOf(A) });
     }
   }
   return issues;
@@ -122,11 +124,16 @@ async function main() {
       const layout = fullLayout(n);
       const page = await openStage(browser, n, layout);
       const found = new Map();
+      const dumps = {};
       let samples = 0;
       for (const sc of layout.scenes) {
         for (const local of samplesFor(sc)) {
           const data = await page.evaluate((tt) => window.Stage.collect(tt), sc.start + local);
           samples++;
+          for (const s of data.shapes) {
+            if (s.kind !== 'overlay') continue;
+            dumps[`${sc.id} | ${s.name}`] = [Math.round(s.x0), Math.round(s.y0), Math.round(s.x1), Math.round(s.y1)];
+          }
           for (const issue of checkFrame(data)) {
             const key = `${sc.id} | ${issue.rule} | ${issue.a} | ${issue.b}`;
             const hit = found.get(key) || { scene: sc.id, issue, first: local, count: 0 };
@@ -141,14 +148,15 @@ async function main() {
         rule: h.issue.rule,
         a: h.issue.a,
         b: h.issue.b,
+        geo: [h.issue.ga, h.issue.gb],
         firstAtScene: Number(h.first.toFixed(2)),
         samples: h.count,
       }));
-      report.videos[n] = { scenes: layout.scenes.length, samples, issues };
+      report.videos[n] = { scenes: layout.scenes.length, samples, issues, overlayBoxes: dumps };
       report.failures += issues.length;
       console.log(`video ${n}: ${layout.scenes.length} scenes, ${samples} samples, ${issues.length} issue(s)`);
       issues.forEach((i) =>
-        console.log(`  [${i.scene} at ${i.firstAtScene} s, ${i.samples} samples] ${i.rule}: ${i.a}  <->  ${i.b}`)
+        console.log(`  [${i.scene} at ${i.firstAtScene} s, ${i.samples} samples] ${i.rule}: ${i.a} ${i.geo[0]}  <->  ${i.b} ${i.geo[1]}`)
       );
     }
   } finally {

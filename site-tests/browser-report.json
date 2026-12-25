@@ -156,7 +156,7 @@
     ],
     "zeroNinety": "Frames are drawn at the base (0), the elbow (1) and the hand (2).\n\nThe product is \n0\n𝑇\n2\n=\n0\n𝑇\n1\n×\n1\n𝑇\n2\n0\nT\n2\n\t​\n\n=\n0\nT\n1\n\t​\n\n×\n1\nT\n2\n\t​\n\n.\n\n⁰T₁ = Rot(θ₁) · Trans(L₁, 0)\n1.00\t0.00\t8.00\n0.00\t1.00\t0.00\n0.00\t0.00\t1.00\n¹T₂ = Rot(θ₂) · Trans(L₂, 0)\n0.00\t−1.00\t0.00\n1.00\t0.00\t6.00\n0.00\t0.00\t1.00\n⁰T₂ = ⁰T₁ · ¹T₂\n0.00\t−1.00\t8.00\n1.00\t0.00\t6.00\n0.00\t0.00\t1.00\n\nPosition is the last column of ⁰T₂: (8.00, 6.00) cm.\n\nOrientation is the angle of the rotation block: 90.00°.",
     "afterSlider": "Shoulder 0°, elbow 60°. My hand is at (11.00, 5.20) cm.",
-    "canvasInkPixels": 54036
+    "canvasInkPixels": 41298
   },
   "challenges": [
     {
@@ -257,6 +257,33 @@
     }
   ],
   "failures": [],
+  "arm": {
+    "sim": {
+      "poses": 173,
+      "checks": 13667,
+      "worstMarginPx": 6.3,
+      "bad": [],
+      "badCount": 0
+    },
+    "challenge": {
+      "poses": 173,
+      "checks": 1730,
+      "worstMarginPx": 10.1,
+      "bad": [],
+      "badCount": 0
+    }
+  },
+  "standardReadoutAfterFix": "The hand is 6.93 cm right and 10.00 cm up of the base. Position (x, y) = (6.93, 10.00) cm. Orientation: 90.00° anticlockwise from the X axis.",
+  "viewShots": [
+    "site-tests/screenshots/view/L1-t1--64-t2-60.png",
+    "site-tests/screenshots/view/L1-t1-180-t2-0.png",
+    "site-tests/screenshots/view/L1-t1--90-t2--90.png",
+    "site-tests/screenshots/view/L1-t1-30-t2-60.png",
+    "site-tests/screenshots/view/L3-t1--64-t2-60.png",
+    "site-tests/screenshots/view/L3-t1-180-t2-0.png",
+    "site-tests/screenshots/view/L3-t1--90-t2--90.png",
+    "site-tests/screenshots/view/L3-t1-30-t2-60.png"
+  ],
   "layout": [
     {
       "viewport": "1280x720 @1",

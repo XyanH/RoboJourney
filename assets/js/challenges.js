@@ -18,8 +18,10 @@
   'use strict';
 
   var W = 360, H = 360;
-  var SCALE = 13;
-  var OX = 170, OY = 300;
+  // Base at the canvas centre. The reach is 14 cm, so 14 cm plus the hand radius (about 1 cm) fits
+  // within 180 px at 11.25 px per cm, for every shoulder and elbow angle.
+  var SCALE = 11.25;
+  var OX = W / 2, OY = H / 2;
   var ANIM_MS = 1400;
   var counter = 0;
 
@@ -186,5 +188,5 @@
     cards.forEach(function (card, i) { setupCard(card, list[i]); });
   }
 
-  return { mount: mount };
+  return { mount: mount, view: { W: W, H: H, OX: OX, OY: OY, SCALE: SCALE } };
 });

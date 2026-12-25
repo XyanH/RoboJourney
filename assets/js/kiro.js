@@ -41,7 +41,7 @@
   };
 
   // Gap kept between a tick label and the base body, in pixels.
-  var DISK_MARGIN = 6;
+  var DISK_MARGIN = 2;
 
   var recorder = null;
 
@@ -198,6 +198,11 @@
     recordRect(opts.kind || 'label', text, box.x0 - 2, box.y0 - 2, box.x1 + 2, box.y1 + 2);
   }
 
+  // Smallest even whole number at or above v.
+  function firstEven(v) {
+    return Math.ceil(v / 2) * 2;
+  }
+
   // True when the box and the disk (centre cx, cy, radius r) overlap.
   function rectHitsDisk(box, cx, cy, r) {
     var nx = Math.max(box.x0, Math.min(cx, box.x1));
@@ -238,18 +243,18 @@
 
     // Axis titles: beside the arrow tip. Moved inside the canvas when there is no room.
     var xTitle = { align: 'left', size: 26, color: COLORS.muted, weight: '400', kind: 'axis-label' };
-    var xAt = [xEnd[0] + 14, xEnd[1]];
+    var xAt = [xEnd[0] + 24, xEnd[1]];
     if (textBox(ctx, 'X (cm)', xAt[0], xAt[1], xTitle).x1 > W - 6) {
       xTitle.align = 'right';
-      xAt = [xEnd[0], xEnd[1] - 24];
+      xAt = [xEnd[0], xEnd[1] - 30];
     }
     label(ctx, 'X (cm)', xAt[0], xAt[1], xTitle);
 
     var yTitle = { align: 'left', size: 26, color: COLORS.muted, weight: '400', kind: 'axis-label' };
-    var yAt = [yEnd[0] + 14, Math.max(yEnd[1], 24)];
+    var yAt = [yEnd[0] + 24, Math.max(yEnd[1], 24)];
     if (textBox(ctx, 'Y (cm)', yAt[0], yAt[1], yTitle).x1 > W - 6) {
       yTitle.align = 'right';
-      yAt = [yEnd[0] - 14, yAt[1]];
+      yAt = [yEnd[0] - 24, yAt[1]];
     }
     label(ctx, 'Y (cm)', yAt[0], yAt[1], yTitle);
 
@@ -259,10 +264,12 @@
     function clearOfDisk(box) {
       return !disk || !rectHitsDisk(box, disk.x, disk.y, disk.r);
     }
-    var xSteps = [0.9 * s0, 1.5 * s0, 2.1 * s0];
-    for (x = 2; x <= b.maxX; x += 2) {
+    var xSteps = [1.5 * s0, 2.1 * s0];
+    // Ticks sit at every even value inside the bounds, negative ones included, so a centred origin is labelled too.
+    for (x = firstEven(b.minX); x <= b.maxX; x += 2) {
+      if (x === 0) continue;
       p = P(x, 0);
-      if (p[0] > W - 30) continue; // would be cut off at the canvas edge
+      if (p[0] > W - 30 || p[0] < 30) continue; // would be cut off at the canvas edge
       var at = null;
       for (var i = 0; i < xSteps.length; i++) {
         at = [p[0], p[1] + xSteps[i]];
@@ -272,7 +279,8 @@
       label(ctx, String(x), at[0], at[1], { align: 'center', size: 24, color: COLORS.muted, weight: '400', kind: 'axis-label' });
     }
     var ySteps = [0.7 * s0, 1.3 * s0, 1.9 * s0];
-    for (y = 2; y <= b.maxY; y += 2) {
+    for (y = firstEven(b.minY); y <= b.maxY; y += 2) {
+      if (y === 0) continue;
       p = P(0, y);
       if (p[1] < 40 || p[1] > H - 40) continue; // would be cut off at the top or bottom edge
       var at2 = null;
@@ -297,8 +305,8 @@
   }
 
   // An axis pair drawn at a frame origin (world cm), rotated by angle (degrees).
-  // The name is written beside each arrow tip. side (+1 or -1) picks which side of the arrow
-  // the name goes on, 30 px off the arrow, so the name clears the arm and its guides.
+  // The name is written beside each arrow tip. side (+1 or -1, or [x, y] pair) picks which side of the arrow
+  // the name goes on, 40 px off the arrow, so the name clears the arm and its guides.
   function drawFrame(ctx, P, s, origin, angle, name, side) {
     var o = P(origin.x, origin.y);
     var len = 2.6 * s;
@@ -311,16 +319,14 @@
     arrow(ctx, o[0], o[1], ye[0], ye[1], COLORS.frameY, 5, 16);
     recordStroke('frame', name + ' x', [o, xe], 10);
     recordStroke('frame', name + ' y', [o, ye], 10);
-    var sd = side === -1 ? -1 : 1;
-    placeFrameLabel(ctx, name + ' x', xe, xd, sd, COLORS.frameX);
-    placeFrameLabel(ctx, name + ' y', ye, yd, sd, COLORS.frameY);
+
   }
 
   function placeFrameLabel(ctx, text, tip, d, side, color) {
     var nx = -d[1];
     var ny = d[0];
-    var x = tip[0] + d[0] * 14 + nx * side * 30;
-    var y = tip[1] + d[1] * 14 + ny * side * 30;
+    var x = tip[0] + d[0] * 14 + nx * side * 40;
+    var y = tip[1] + d[1] * 14 + ny * side * 40;
     label(ctx, text, x, y, { align: 'center', size: 26, color: color, kind: 'label' });
   }
 
@@ -414,7 +420,7 @@
    *   graph       {bounds:{minX,maxX,minY,maxY}} graph-paper axes in world cm, or true
    *   bounds      world-cm rectangle for the graph paper
    *   frames      true to draw frame arrows at base, elbow and end effector
-   *   frameLabelSides  [side0, side1, side2], each +1 or -1: which side of each frame arrow its name sits on (default +1)
+   *   frameLabelSides  one entry per frame (base, elbow, hand): +1 or -1, or [sideX, sideY] for each arrow's name (default +1)
    *   angles      true to draw the theta1 and theta2 arcs
    *   trail       array of {x,y} world points drawn as a dashed path
    *   face        {blink: 0..1, talk: 0..1}

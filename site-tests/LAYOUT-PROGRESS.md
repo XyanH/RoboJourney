@@ -52,7 +52,33 @@ Root cause, as measured:
 - [x] `browser-check.js` with the extra viewports and scale-factor assertions: 0 failures, 21 of 21 layout rows ok (`browser-check-run.txt`, `browser-report.json`)
 - Not verified: a live window resize (the probe loads each size fresh), and the owner's Windows laptop.
 
+## Step 4: arm inside the view (fix for the cut-off arm)
+
+Cause: the view in `fk-simulator.js` covered only about -4..18 cm on both axes, with the base in the bottom-left corner.
+Any pose pointing down or left (for example -64/60) left most of the arm off the canvas.
+
+Fix:
+- `fk-simulator.js`: the base sits at the canvas centre (300, 300 of 600 logical px). The view spans +/-18 cm, so 18 cm
+  is 16.7 px per cm. Grid every 2 cm, axes to +/-17 cm, tick labels at +/-4, 8, 12, 16 cm (both signs), and a
+  dashed 14 cm reach circle. kiro.js's own graph only labels positive ticks, so the simulator draws the graph itself
+  and calls `Kiro.drawKiro` with no `graph` option. kiro.js is unchanged. The `drawingView` Proxy is removed.
+- Why 18 and not 16: the level 3 frame arrows at the hand reach 16.6 cm from the base, so a +/-16 view clips them.
+- `challenges.js`: the mini canvas base is at the centre (180, 180), 11.25 px per cm. Its old base (170, 300) put
+  the arm off the left and bottom edges.
+- Both modules export their view (`RJSim.view`, `RJChallenges.view`) for the checks.
+
+Verify (run 2026, `site-tests/browser-check.js`, docker `robojourney-render:latest`):
+- Sweep, 173 poses (shoulder and elbow at -180..180 in 30 degree steps, plus -64/60, 30/60, 180/0, -90/-90):
+  every joint, the hand, and every shape kiro.js draws (frames and labels at level 3) inside the canvas.
+  Simulator: 13,667 checks, tightest margin 6.3 px. Challenge canvas: 1,730 checks, tightest margin 10.1 px.
+- Readout at 30/60 shows (6.93, 10.00) cm.
+- All 21 layout rows still ok. No console or page errors.
+- `node --test site-tests/challenges.test.js`: 31 pass.
+- Screenshots (1280x720 at 1.25, canvas only): `site-tests/screenshots/view/L1-*` and `L3-*`, for -64/60, 180/0, -90/-90, 30/60.
+- Not verified: the owner's Windows laptop. The check is in headless Chromium.
+
 ## Log
 - Step 0: read the previous worker's files. Probe runs in the image with `NODE_PATH=/deps/node_modules`.
+- Step 4: the arm now stays inside the view at every pose. See above.
 - Step 1: reproduced. Results above.
 - Step 2: ResizeObserver moved to the stage, redraws coalesced.
