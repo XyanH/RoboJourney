@@ -1,6 +1,5 @@
 .env
 node_modules/
-production/cache/
 production/out/
 *.tmp
 site-tests/screenshots/

@@ -28,6 +28,10 @@ Updated: 2026-12-25 ~17:00 local. Owner of this file: the render worker.
 1. If the slowdown returns, the watchdog stops the run and names the step. Check the step timings in the log (draw, screenshot, ffmpeg) first.
 2. Still to do: subtitle-zone check (video 1 and 2), overlap and label fixes in video 3, graph axes, re-render (see the list above).
 
+## Final render (orchestrator run)
+- Step 0: frame name labels were lost in commit dfdb624 (drawFrame stopped calling placeFrameLabel). Restored. Overlap check then found 7 issues; fixed by a per-scene `frameLabelGap` option in kiro.js (default 40 px, unchanged elsewhere), a narrower worked-example card (w 440, y 110), and the challenge scene's frame arrows removed (`frames` off). Overlap check: 0 issues on videos 1, 2, 3.
+- Video 1: rendered to assets/video1.mp4, 11 min 12 s, 0 watchdog trips. 262.17 s, 1920x1080, 30 fps, H.264 + AAC, 9.9 MB.
+
 ## Commands (run from repo root, PowerShell)
 - Build image: `docker compose build`
 - Tests: `docker compose run --rm app npm test`
