@@ -1,0 +1,10 @@
+.env
+node_modules/
+production/cache/
+production/out/
+*.tmp
+site-tests/screenshots/
+site-tests/*.jsonl
+site-tests/*-run.txt
+# videos are committed once final, to keep history small
+assets/video*.mp4

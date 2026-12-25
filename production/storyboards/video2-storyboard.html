@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Video 2 storyboard</title>
+<style>
+  @page { size: A4 landscape; margin: 12mm; }
+  body { font-family: 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif; color: #1F2937; margin: 0; font-size: 12px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .meta { color: #6B7280; margin-bottom: 14px; }
+  .scene { break-inside: avoid; page-break-inside: avoid; border: 1px solid #E5E0D2; border-radius: 8px;
+    padding: 10px; margin-bottom: 14px; display: grid; grid-template-columns: 46% 1fr; gap: 10px; }
+  .head { grid-column: 1 / -1; display: flex; gap: 10px; align-items: baseline; }
+  .num { background: #7C3AED; color: #fff; border-radius: 12px; padding: 1px 8px; font-weight: 700; }
+  .name { font-weight: 700; font-size: 14px; }
+  .time { color: #6B7280; margin-left: auto; }
+  img { width: 100%; border: 1px solid #E5E0D2; }
+  h4 { margin: 0 0 6px; color: #6B7280; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  p { margin: 0 0 6px; line-height: 1.4; }
+  .screen { list-style: none; padding: 0; margin: 0; grid-column: 1 / -1; color: #374151; }
+  .screen li { margin: 2px 0; }
+  .when { color: #2F6FDE; font-weight: 700; }
+</style></head>
+<body>
+<h1>Video 2: Where Is the Robot's Hand?</h1>
+<div class="meta">High school and pre-university students · 4:46 · storyboard, one still per scene (taken 60% through the scene)</div>
+<section class="scene">
+  <div class="head"><span class="num">1</span><span class="name">Kiro's mission</span>
+  <span class="time">0:00.0 to 0:22.1</span></div>
+  <img src="video2/scene-01.png" alt="Still at 0:13.3">
+  <div class="narr"><h4>Narration</h4><p>Hi, I'm Kiro. I'm a robot arm with two links. I know how long each link is, and how far each joint has turned.</p><p>There is one thing I can't see directly, and that is where my hand is. My angles alone do not tell me that.</p><p>In this video, I'll calculate my hand position with trigonometry. That is the second step in our story.</p></div>
+  <ul class="screen"><li><span class="when">m1</span> How does a robot know where its hand is?</li></ul>
+</section>
+<section class="scene">
+  <div class="head"><span class="num">2</span><span class="name">Coordinates, links and angles</span>
+  <span class="time">0:22.1 to 1:02.5</span></div>
+  <img src="video2/scene-02.png" alt="Still at 0:46.4">
+  <div class="narr"><h4>Narration</h4><p>We measure positions on graph paper. The X axis runs across, the Y axis runs up, and both are in centimetres.</p><p>The base sits at the origin, the point zero, zero. Link 1 is 8 centimetres long, and link 2 is 6 centimetres long.</p><p>Theta one is the angle from the X axis up to link 1. Theta two is the angle from link 1 to link 2.</p><p>Positive angles turn anticlockwise, the way a clock hand runs backwards.</p><p>Each joint angle is measured from the part before it. That is why theta two is measured from link 1, not from the X axis.</p></div>
+  <ul class="screen"><li><span class="when">a1</span> Coordinates X across, Y up, in cm. Base at (0, 0).</li><li><span class="when">a2</span> Link lengths Link 1 = 8 cm Link 2 = 6 cm</li><li><span class="when">a3</span> Angles θ₁: X axis to link 1 θ₂: link 1 to link 2 Anticlockwise is positive</li></ul>
+</section>
+<section class="scene">
+  <div class="head"><span class="num">3</span><span class="name">One link: sine and cosine</span>
+  <span class="time">1:02.5 to 1:43.3</span></div>
+  <img src="video2/scene-03.png" alt="Still at 1:27.0">
+  <div class="narr"><h4>Narration</h4><p>Start with one link on its own. It has length L, and it sits at an angle theta from the X axis.</p><p>Draw a line from the base to the tip. With the X axis, it forms a right-angled triangle.</p><p>The horizontal side is x. Its length is L times cos theta, using the adjacent side of the triangle.</p><p>The vertical side is y. Its length is L times sin theta, using the opposite side.</p><p>With L equal to 8, and theta equal to 30 degrees, x is 8 times cos 30, which is 6.93 centimetres. And y is 8 times sin 30, which is 4 centimetres.</p></div>
+  <ul class="screen"><li><span class="when">s3</span> equation: x = L\cos\theta</li><li><span class="when">s4</span> equation: y = L\sin\theta</li><li><span class="when">s5</span> equation: x = 8\cos 30^\circ = 6.93\ \text{cm}</li><li><span class="when">s5</span> equation: y = 8\sin 30^\circ = 4.00\ \text{cm}</li></ul>
+</section>
+<section class="scene">
+  <div class="head"><span class="num">4</span><span class="name">Two links: the forward kinematics equations</span>
+  <span class="time">1:43.3 to 2:37.4</span></div>
+  <img src="video2/scene-04.png" alt="Still at 2:15.8">
+  <div class="narr"><h4>Narration</h4><p>Now add link 2. It starts at the elbow, so its angle is measured from link 1.</p><p>Link 2 points at theta one plus theta two from the X axis. Its tip is the hand.</p><p>So the hand is reached in two steps: first to the end of link 1, then along link 2 from there.</p><p>The horizontal position of the hand is x. Link 1 gives L one times cos theta one. Link 2 gives L two times cos of theta one plus theta two.</p><p>Check the equation with theta two at zero. Link 2 then lines up with link 1, and the two terms add to give L one plus L two, times cos theta one.</p><p>The vertical position is y. It is found the same way, using sine.</p><p>These two equations are called forward kinematics. Give them the joint angles, and they return the hand position.</p></div>
+  <ul class="screen"><li><span class="when">t2</span> Link 2 direction θ₁ + θ₂ from the X axis</li><li><span class="when">t3</span> equation: x = L_1\cos\theta_1 + L_2\cos(\theta_1 + \theta_2)</li><li><span class="when">t4</span> equation: y = L_1\sin\theta_1 + L_2\sin(\theta_1 + \theta_2)</li><li><span class="when">t5</span> Forward kinematics Joint angles in, hand position out.</li></ul>
+</section>
+<section class="scene">
+  <div class="head"><span class="num">5</span><span class="name">Standard worked example</span>
+  <span class="time">2:37.4 to 3:37.10</span></div>
+  <img src="video2/scene-05.png" alt="Still at 3:13.7">
+  <div class="narr"><h4>Narration</h4><p>Now the standard worked example. Link 1 is 8 centimetres, link 2 is 6 centimetres, theta one is 30 degrees, and theta two is 60 degrees.</p><p>First, theta one plus theta two is 30 plus 60, which is 90 degrees. So link 2 points straight up.</p><p>For x, take 8 times cos 30 degrees, plus 6 times cos 90 degrees. Cos 30 is about 0.866, and cos 90 is 0. So x is 6.93 centimetres.</p><p>For y, take 8 times sin 30 degrees, plus 6 times sin 90 degrees. Sin 30 is 0.5, and sin 90 is 1. So y is 4, plus 6, which is 10 centimetres.</p><p>So Kiro's hand is at 6.93 centimetres across and 10.00 centimetres up. The hand points at 90 degrees.</p></div>
+  <ul class="screen"><li><span class="when">w1</span> Standard worked example L₁ = 8 cm · L₂ = 6 cm θ₁ = 30° · θ₂ = 60°</li><li><span class="when">w3</span> equation: x = 8\cos 30^\circ + 6\cos 90^\circ = 6.93</li><li><span class="when">w4</span> equation: y = 8\sin 30^\circ + 6\sin 90^\circ = 10.00</li><li><span class="when">w5</span> Hand at (6.93, 10.00) cm Orientation 90°</li></ul>
+</section>
+<section class="scene">
+  <div class="head"><span class="num">6</span><span class="name">Kiro's Challenge #2</span>
+  <span class="time">3:37.10 to 4:46.1</span></div>
+  <img src="video2/scene-06.png" alt="Still at 4:18.8">
+  <div class="narr"><h4>Narration</h4><p>Kiro's challenge. Link 1 is 8 centimetres, link 2 is 6 centimetres, theta one is 0 degrees, and theta two is 90 degrees. Where is the end effector? A: 14 across, 0 up. B: 8 across, 6 up. C: 6 across, 8 up. D: 0 across, 14 up.</p><p>Pause now if you need more time.</p><p>Let's see. With theta one at 0 degrees, link 1 lies flat along the X axis. Now theta two turns link 2 to 90 degrees, so it points straight up.</p><p>The answer is B: 8 across and 6 up. Link 1 runs 8 centimetres along the X axis, and link 2 runs 6 centimetres up the Y axis.</p><p>Let us sum up. Forward kinematics turns joint angles into a hand position, using sine and cosine for each link.</p><p>In the next video, Kiro writes the same calculation as matrices. That is how engineers handle robots with many joints.</p></div>
+  <ul class="screen"><li><span class="when">q</span> Kiro's Challenge #2 Where is the end effector? A. (14, 0) cm B. (8, 6) cm C. (6, 8) cm D. (0, 14) cm</li><li><span class="when">pause</span> Pause now if you need more time.</li><li><span class="when">exp</span> Answer: B Hand at (8, 6) cm. Link 1 along X, link 2 up Y.</li><li><span class="when">sum1</span> Summary Joint angles in, hand position out. Sine and cosine for each link. Angles are anticlockwise.</li></ul>
+</section>
+</body></html>

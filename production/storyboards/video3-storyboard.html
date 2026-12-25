@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Video 3 storyboard</title>
+<style>
+  @page { size: A4 landscape; margin: 12mm; }
+  body { font-family: 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif; color: #1F2937; margin: 0; font-size: 12px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .meta { color: #6B7280; margin-bottom: 14px; }
+  .scene { break-inside: avoid; page-break-inside: avoid; border: 1px solid #E5E0D2; border-radius: 8px;
+    padding: 10px; margin-bottom: 14px; display: grid; grid-template-columns: 46% 1fr; gap: 10px; }
+  .head { grid-column: 1 / -1; display: flex; gap: 10px; align-items: baseline; }
+  .num { background: #7C3AED; color: #fff; border-radius: 12px; padding: 1px 8px; font-weight: 700; }
+  .name { font-weight: 700; font-size: 14px; }
+  .time { color: #6B7280; margin-left: auto; }
+  img { width: 100%; border: 1px solid #E5E0D2; }
+  h4 { margin: 0 0 6px; color: #6B7280; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  p { margin: 0 0 6px; line-height: 1.4; }
+  .screen { list-style: none; padding: 0; margin: 0; grid-column: 1 / -1; color: #374151; }
+  .screen li { margin: 2px 0; }
+  .when { color: #2F6FDE; font-weight: 700; }
+</style></head>
+<body>
+<h1>Video 3: The Mathematics Behind Robot Motion</h1>
+<div class="meta">Undergraduate and professional audiences · 4:39 · storyboard, one still per scene (taken 60% through the scene)</div>
+<section class="scene">
+  <div class="head"><span class="num">1</span><span class="name">Introduction</span>
+  <span class="time">0:00.0 to 0:14.4</span></div>
+  <img src="video3/scene-01.png" alt="Still at 0:08.7">
+  <div class="narr"><h4>Narration</h4><p>This video gives forward kinematics a systematic form, using homogeneous transformation matrices.</p><p>A single matrix can hold a position and an orientation together. That makes it straightforward to chain many joints.</p></div>
+  <ul class="screen"><li><span class="when">i1</span> Forward kinematics, in matrix form Position and orientation in one 3 × 3 object.</li></ul>
+</section>
+<section class="scene">
+  <div class="head"><span class="num">2</span><span class="name">Reference frames</span>
+  <span class="time">0:14.4 to 0:50.8</span></div>
+  <img src="video3/scene-02.png" alt="Still at 0:36.3">
+  <div class="narr"><h4>Narration</h4><p>A reference frame is a coordinate system attached to a body. Each link of the robot carries its own frame.</p><p>Frame zero is the base frame. It is fixed to the ground and never moves.</p><p>Frame one sits at the elbow and turns with link 1. Frame two sits at the end effector, and its angle is theta one plus theta two.</p><p>On the picture, the red arrow is the X axis of each frame, and the teal arrow is its Y axis.</p><p>Describing motion as transforms between these frames keeps the bookkeeping clear as the number of links grows.</p></div>
+  <ul class="screen"><li><span class="when">f2</span> Frame 0 Base. Fixed to the ground.</li><li><span class="when">f3</span> Frame 1 and frame 2 Frame 1: elbow, angle θ₁. Frame 2: end effector, angle θ₁ + θ₂.</li><li><span class="when">f1</span> Reference frames Each link carries its own frame.</li></ul>
+</section>
+<section class="scene">
+  <div class="head"><span class="num">3</span><span class="name">Homogeneous transformation matrices</span>
+  <span class="time">0:50.8 to 1:26.9</span></div>
+  <img src="video3/scene-03.png" alt="Still at 1:12.5">
+  <div class="narr"><h4>Narration</h4><p>A homogeneous transformation matrix combines a rotation and a translation in one 3 by 3 array.</p><p>The top left two by two block is the rotation. It turns the frame through the angle theta.</p><p>The right-hand column is the translation. It shifts the frame along X and Y.</p><p>The bottom row, zero, zero, one, is fixed. It makes the matrix square, so transforms can be multiplied in sequence.</p><p>Matrix multiplication does not commute, so the order of the links matters. Multiplying them in the wrong order gives a different hand position.</p></div>
+  <ul class="screen"><li><span class="when">h1</span> equation: T = \begin{bmatrix} R &amp; p \\ 0 &amp; 1 \end{bmatrix}</li><li><span class="when">h2</span> equation: R = \begin{bmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{bmatrix}</li><li><span class="when">h3</span> equation: p = \begin{bmatrix} x \\ y \end{bmatrix}</li></ul>
+</section>
+<section class="scene">
+  <div class="head"><span class="num">4</span><span class="name">Matrix composition and forward kinematics</span>
+  <span class="time">1:26.9 to 2:30.1</span></div>
+  <img src="video3/scene-04.png" alt="Still at 2:04.8">
+  <div class="narr"><h4>Narration</h4><p>To describe the arm, we write one transform for each link. The first transform takes the base frame to frame one at the elbow.</p><p>It is a rotation by theta one, followed by a translation of L one along the first link.</p><p>Rot turns the frame. Trans moves it along its own X axis. Both are 3 by 3 matrices, so they can be multiplied.</p><p>The second transform takes frame one to frame two. It is a rotation by theta two, followed by a translation of L two.</p><p>Rotations add. Frame two sits at theta one plus theta two, because the second transform is applied in frame one, which has already turned.</p><p>Multiplying the two transforms gives the transform from the base to the end effector.</p><p>Each extra joint adds one more factor to the product. A robot with six joints has six factors in its chain.</p><p>Its translation column is the hand position, and its top left block is the rotation, through theta one plus theta two.</p></div>
+  <ul class="screen"><li><span class="when">c1</span> equation: {}^{0}T_{1} = \mathrm{Rot}(\theta_1)\,\mathrm{Trans}(L_1, 0)</li><li><span class="when">c3</span> equation: {}^{1}T_{2} = \mathrm{Rot}(\theta_2)\,\mathrm{Trans}(L_2, 0)</li><li><span class="when">c4</span> equation: {}^{0}T_{2} = {}^{0}T_{1} \times {}^{1}T_{2}</li><li><span class="when">c5</span> equation: {}^{0}T_{2} = \begin{bmatrix} \cos(\theta_1+\theta_2) &amp; -\sin(\theta_1+\theta_2) &amp; L_1\cos\theta_1 + L_2\cos(\theta_1+\theta_2) \\ \sin(\theta_1+\theta_2) &amp; \cos(\theta_1+\theta_2) &amp; L_1\sin\theta_1 + L_2\sin(\theta_1+\theta_2) \\ 0 &amp; 0 &amp; 1 \end{bmatrix}</li></ul>
+</section>
+<section class="scene">
+  <div class="head"><span class="num">5</span><span class="name">Standard worked example</span>
+  <span class="time">2:30.1 to 3:34.0</span></div>
+  <img src="video3/scene-05.png" alt="Still at 3:08.5">
+  <div class="narr"><h4>Narration</h4><p>Now the standard worked example. Link 1 is 8 centimetres, link 2 is 6 centimetres, theta one is 30 degrees, and theta two is 60 degrees.</p><p>The first transform has cosine 30 of about 0.866 and sine 30 of 0.5. Its translation is 6.928 along X and 4 along Y.</p><p>The second transform uses theta two of 60 degrees. Its translation, in frame one, is 3 along X and 5.196 along Y.</p><p>Multiplying the two gives the final matrix. Its top row is 0, minus 1, 6.928. The middle row is 1, 0, 10. The bottom row is 0, 0, 1.</p><p>The translation gives a position of 6.93 centimetres across and 10.00 centimetres up. This matches the trigonometric result from Video 2. The rotation block gives an orientation of 90 degrees.</p></div>
+  <ul class="screen"><li><span class="when">w1</span> Standard worked example L₁ = 8 cm, L₂ = 6 cm, θ₁ = 30°, θ₂ = 60°</li><li><span class="when">w2</span> equation: {}^{0}T_{1} = \begin{bmatrix} 0.866 &amp; -0.5 &amp; 6.928 \\ 0.5 &amp; 0.866 &amp; 4 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}</li><li><span class="when">w3</span> equation: {}^{1}T_{2} = \begin{bmatrix} 0.5 &amp; -0.866 &amp; 3 \\ 0.866 &amp; 0.5 &amp; 5.196 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}</li><li><span class="when">w4</span> equation: {}^{0}T_{2} = \begin{bmatrix} 0 &amp; -1 &amp; 6.928 \\ 1 &amp; 0 &amp; 10 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}</li><li><span class="when">w5</span> Position (6.93, 10.00) cm · Orientation 90°</li></ul>
+</section>
+<section class="scene">
+  <div class="head"><span class="num">6</span><span class="name">Kiro's Challenge #3</span>
+  <span class="time">3:34.0 to 4:39.6</span></div>
+  <img src="video3/scene-06.png" alt="Still at 4:13.4">
+  <div class="narr"><h4>Narration</h4><p>Kiro's challenge. Given the transformation matrix shown, what are the end effector position and orientation?</p><p>A: position 8, 6, orientation 0 degrees. B: position 6, 8, orientation 90 degrees. C: position 8, 6, orientation 90 degrees.</p><p>Pause now if you need more time.</p><p>Let us check. Theta one is 0 and theta two is 90 degrees. Link 1 lies along X, and link 2 points up, so the hand is at 8, 6.</p><p>The answer is C. The last column holds the translation, 8 and 6. The upper left two by two block is a rotation of 90 degrees.</p><p>In practice, a robot controller evaluates these products many times per second, to find the hand and plan its motion.</p><p>To summarise: one matrix gives both position and orientation. Multiplying matrices chains the links together. The same method extends to three dimensions.</p></div>
+  <ul class="screen"><li><span class="when">q1</span> Kiro's Challenge #3 Given the transformation matrix:</li><li><span class="when">q1</span> equation: {}^{0}T_{2} = \begin{bmatrix} 0 &amp; -1 &amp; 8 \\ 1 &amp; 0 &amp; 6 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}</li><li><span class="when">q2</span> A. Position (8, 6), orientation 0° B. Position (6, 8), orientation 90° C. Position (8, 6), orientation 90°</li><li><span class="when">pause</span> Pause now if you need more time.</li><li><span class="when">exp</span> Answer: C Position (8, 6) cm, orientation 90°.</li><li><span class="when">app</span> Application Controllers evaluate these products many times per second.</li><li><span class="when">sum</span> Summary One matrix holds position and orientation. Matrix products chain the links. The method extends to 3D.</li></ul>
+</section>
+</body></html>

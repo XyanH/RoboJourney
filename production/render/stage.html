@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RoboJourney stage</title>
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<style>
+  html, body { margin: 0; padding: 0; background: #F7F5EF; width: 1920px; height: 1080px; overflow: hidden; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    font-family: 'DejaVu Sans', 'Liberation Sans', Arial, Helvetica, sans-serif; color: #1F2937; }
+  #c { position: absolute; left: 0; top: 0; }
+  #ov { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .ov { position: absolute; opacity: 0; visibility: hidden; box-sizing: border-box; }
+  .card { background: #FFFFFF; border: 2px solid #E5E0D2; border-radius: 24px; padding: 26px 34px;
+    box-shadow: 0 8px 26px rgba(31, 41, 55, 0.09); font-size: 36px; line-height: 1.35; }
+  .card h3 { margin: 0 0 12px 0; font-size: 34px; font-weight: 700; color: #2F6FDE; }
+  .card .row { margin: 8px 0; }
+  .card .muted { color: #6B7280; font-size: 30px; }
+  .card .good { color: #15803D; font-weight: 700; }
+  .card .blue { color: #2F6FDE; font-weight: 700; }
+  .card .orange { color: #C2410C; font-weight: 700; }
+  .card .green { color: #2EA44F; font-weight: 700; }
+  .card .purple { color: #7C3AED; font-weight: 700; }
+  .card .opt { font-size: 38px; margin: 10px 0; }
+  .title { font-size: 64px; font-weight: 700; line-height: 1.2; }
+  .lead { font-size: 40px; font-weight: 600; line-height: 1.3; }
+  .eq { font-size: 34px; }
+  .eq .katex { font-size: 1em; }
+  .eq-s { font-size: 28px; }
+  .eq-s .katex { font-size: 1em; }
+  .label { font-size: 30px; font-weight: 600; white-space: nowrap; }
+  #hdr { position: absolute; left: 0; top: 0; width: 1920px; height: 84px; background: #FFFFFF;
+    border-bottom: 2px solid #E5E0D2; box-sizing: border-box; display: flex; justify-content: space-between;
+    align-items: center; padding: 0 56px; font-size: 30px; }
+  #hdr .brand { color: #6B7280; font-weight: 600; }
+  #hdr .chapter { color: #1F2937; font-weight: 700; }
+  #bar { position: absolute; left: 0; top: 0; height: 6px; width: 0; background: #7C3AED; }
+  #sub { position: absolute; left: 160px; right: 160px; bottom: 36px; min-height: 120px; box-sizing: border-box;
+    background: rgba(17, 24, 39, 0.86); color: #FFFFFF; border-radius: 16px; padding: 18px 30px;
+    font-size: 36px; line-height: 1.32; text-align: center; white-space: pre-line; display: flex;
+    align-items: center; justify-content: center; }
+  #sub:empty { visibility: hidden; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1920" height="1080"></canvas>
+  <div id="ov"></div>
+  <div id="hdr"><span class="brand"></span><span class="chapter"></span></div>
+  <div id="bar"></div>
+  <div id="sub"></div>
+</div>
+<script src="../../assets/js/kiro.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflection and acknowledgments · RoboJourney</title>
+<meta name="description" content="Why RoboJourney exists, how the communication changed for each audience, and the people and sources behind it.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <circle cx="8" cy="32" r="6" fill="#fff" stroke="#1F2937" stroke-width="2"/>
+        <line x1="8" y1="32" x2="20" y2="16" stroke="#2F6FDE" stroke-width="5" stroke-linecap="round"/>
+        <line x1="20" y1="16" x2="33" y2="12" stroke="#F28C28" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="33" cy="12" r="4.5" fill="#2EA44F"/>
+      </svg>
+      RoboJourney
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../videos/index.html">Videos</a></li>
+        <li><a href="../simulator/index.html">Simulator</a></li>
+        <li><a href="index.html" aria-current="page">Reflection</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section aria-labelledby="intent-title">
+    <p class="eyebrow">Reflection</p>
+    <h1 id="intent-title">Why RoboJourney exists</h1>
+    <p class="lede">Forward kinematics is a core robotics topic, and it is hard to learn from equations alone. RoboJourney tries to make the same idea clear to a 14-year-old, a high school student and an undergraduate, using one robot and one example.</p>
+    <p>Our outreach intent is simple. A viewer should leave each video able to say how a robot arm finds its hand, and should be able to check that claim with the simulator.</p>
+  </section>
+
+  <section aria-labelledby="adapt-title">
+    <h2 id="adapt-title">How the communication changed for each audience</h2>
+    <div class="grid">
+      <article class="card level-swatch-1">
+        <h3>Video 1: Discover</h3>
+        <p>No equations and no matrices. The arm is compared to a human arm: shoulder, upper arm, elbow, forearm, hand. The main question is which joint moves the hand, and it is answered by watching the arm move.</p>
+      </article>
+      <article class="card level-swatch-2">
+        <h3>Video 2: Calculate</h3>
+        <p>Sine and cosine are introduced with one link first, then two links are added. Every number comes from the standard example, so students can check the 6.93 and 10.00 with a calculator.</p>
+      </article>
+      <article class="card level-swatch-3">
+        <h3>Video 3: Understand</h3>
+        <p>The matrix view. Each link is a frame, the frames are multiplied in order, and the last column is read as the hand position. The same numbers from Video 2 appear, now as the output of a product.</p>
+      </article>
+    </div>
+    <p>The same colours, the same robot and the same example run through all three levels, so an audience can move from one video to the next and recognise what has changed.</p>
+  </section>
+
+  <section aria-labelledby="ack-title">
+    <h2 id="ack-title">Acknowledgments</h2>
+    <!-- TODO: replace the placeholders below with the real names and roles before submission. -->
+    <p><span class="todo">TODO</span> Acknowledgments are placeholders.</p>
+    <ul>
+      <li>Course teaching team: <span class="todo">TODO name</span></li>
+      <li>Team members: Member 1 (Video 1), Member 2 (Video 2), Member 3 (Video 3). <span class="todo">TODO names</span></li>
+      <li>Voice narration: generated with fish.audio. The voice was chosen by the team.</li>
+      <li>Pilot testers and feedback: <span class="todo">TODO names</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="refs-title">
+    <h2 id="refs-title">References</h2>
+    <p>Members to verify each reference, edition and page numbers before submission. <span class="todo">TODO verify</span></p>
+    <ol class="reference-list">
+      <li>Craig, J. J. <em>Introduction to Robotics: Mechanics and Control</em>. Pearson. Forward kinematics and homogeneous transforms. <span class="todo">TODO verify edition</span></li>
+      <li>Lynch, K. M. and Park, F. C. <em>Modern Robotics: Mechanics, Planning, and Control</em>. Cambridge University Press, 2017. Rigid-body transforms and frame composition. <span class="todo">TODO verify</span></li>
+      <li>KaTeX, the maths typesetting library bundled in <code>assets/vendor/katex/</code>. Version 0.16.11, MIT licence (copy included in that folder).</li>
+      <li>Playwright, the headless browser used to capture the video frames and test the site. <span class="todo">TODO verify version</span></li>
+      <li>FFmpeg, used to join frames and audio into MP4 files. <span class="todo">TODO verify version</span></li>
+      <li>fish.audio text-to-speech, used for narration. <span class="todo">TODO verify terms of use for the free tier</span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="next-title">
+    <h2 id="next-title">Next</h2>
+    <p>Each member writes an individual reflection for their own video. The group report is a separate document.</p>
+    <div class="button-row">
+      <a class="btn" href="../video/1/index.html">Start with Video 1</a>
+      <a class="btn ghost" href="../index.html">Back to home</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>RoboJourney, CSC4702/CCS4702 SEM1 2026/2027, Group 2.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/kiro.js"></script>
+<script src="../assets/js/fk-content.js"></script>
+<script src="../assets/js/fk-simulator.js"></script>
+<script src="../assets/js/kiro-character.js"></script>
+<script src="../assets/js/challenges.js"></script>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../script.js"></script>
+</body>
+</html>

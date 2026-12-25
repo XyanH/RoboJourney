@@ -1,0 +1,294 @@
+1
+00:00:00,000 --> 00:00:03,600
+This video gives forward
+kinematics a systematic form,
+
+2
+00:00:03,600 --> 00:00:06,400
+using homogeneous transformation matrices.
+
+3
+00:00:06,700 --> 00:00:10,669
+A single matrix can hold a position
+and an orientation together.
+
+4
+00:00:10,669 --> 00:00:13,831
+That makes it straightforward
+to chain many joints.
+
+5
+00:00:14,431 --> 00:00:18,222
+A reference frame is a coordinate
+system attached to a body.
+
+6
+00:00:18,222 --> 00:00:21,066
+Each link of the robot
+carries its own frame.
+
+7
+00:00:21,366 --> 00:00:25,964
+Frame zero is the base frame. It is
+fixed to the ground and never moves.
+
+8
+00:00:26,264 --> 00:00:29,907
+Frame one sits at the elbow
+and turns with link 1.
+
+9
+00:00:29,907 --> 00:00:35,590
+Frame two sits at the end effector, and
+its angle is theta one plus theta two.
+
+10
+00:00:35,890 --> 00:00:40,352
+On the picture, the red arrow
+is the X axis of each frame,
+
+11
+00:00:40,352 --> 00:00:42,891
+and the teal arrow is its Y axis.
+
+12
+00:00:43,191 --> 00:00:50,244
+Describing motion as transforms between these frames
+keeps the bookkeeping clear as the number of links grows.
+
+13
+00:00:50,844 --> 00:00:57,531
+A homogeneous transformation matrix combines a
+rotation and a translation in one 3 by 3 array.
+
+14
+00:00:57,831 --> 00:01:00,653
+The top left two by two
+block is the rotation.
+
+15
+00:01:00,653 --> 00:01:03,291
+It turns the frame
+through the angle theta.
+
+16
+00:01:03,591 --> 00:01:08,789
+The right-hand column is the translation.
+It shifts the frame along X and Y.
+
+17
+00:01:09,089 --> 00:01:12,082
+The bottom row, zero, zero, one, is fixed.
+
+18
+00:01:12,082 --> 00:01:17,213
+It makes the matrix square, so transforms
+can be multiplied in sequence.
+
+19
+00:01:17,513 --> 00:01:22,087
+Matrix multiplication does not commute,
+so the order of the links matters.
+
+20
+00:01:22,087 --> 00:01:26,290
+Multiplying them in the wrong order
+gives a different hand position.
+
+21
+00:01:26,890 --> 00:01:30,878
+To describe the arm, we write
+one transform for each link.
+
+22
+00:01:30,878 --> 00:01:35,484
+The first transform takes the base
+frame to frame one at the elbow.
+
+23
+00:01:35,784 --> 00:01:37,807
+It is a rotation by theta one,
+
+24
+00:01:37,807 --> 00:01:41,583
+followed by a translation of
+L one along the first link.
+
+25
+00:01:41,883 --> 00:01:46,172
+Rot turns the frame. Trans
+moves it along its own X axis.
+
+26
+00:01:46,172 --> 00:01:50,085
+Both are 3 by 3 matrices,
+so they can be multiplied.
+
+27
+00:01:50,385 --> 00:01:53,966
+The second transform takes
+frame one to frame two.
+
+28
+00:01:53,966 --> 00:01:58,692
+It is a rotation by theta two,
+followed by a translation of L two.
+
+29
+00:01:58,992 --> 00:02:02,940
+Rotations add. Frame two sits
+at theta one plus theta two,
+
+30
+00:02:02,940 --> 00:02:08,318
+because the second transform is applied
+in frame one, which has already turned.
+
+31
+00:02:08,618 --> 00:02:13,712
+Multiplying the two transforms gives the
+transform from the base to the end effector.
+
+32
+00:02:14,012 --> 00:02:17,682
+Each extra joint adds one
+more factor to the product.
+
+33
+00:02:17,682 --> 00:02:21,352
+A robot with six joints has
+six factors in its chain.
+
+34
+00:02:21,652 --> 00:02:27,316
+Its translation column is the hand position,
+and its top left block is the rotation,
+
+35
+00:02:27,316 --> 00:02:29,541
+through theta one plus theta two.
+
+36
+00:02:30,141 --> 00:02:32,736
+Now the standard worked example.
+
+37
+00:02:32,736 --> 00:02:38,737
+Link 1 is 8 centimetres, link 2 is 6
+centimetres, theta one is 30 degrees,
+
+38
+00:02:38,737 --> 00:02:41,008
+and theta two is 60 degrees.
+
+39
+00:02:41,308 --> 00:02:48,877
+The first transform has cosine 30
+of about 0.866 and sine 30 of 0.5.
+
+40
+00:02:48,877 --> 00:02:54,108
+Its translation is 6.928
+along X and 4 along Y.
+
+41
+00:02:54,408 --> 00:02:58,991
+The second transform uses
+theta two of 60 degrees.
+
+42
+00:02:58,991 --> 00:03:04,674
+Its translation, in frame one,
+is 3 along X and 5.196 along Y.
+
+43
+00:03:04,974 --> 00:03:12,851
+Multiplying the two gives the final
+matrix. Its top row is 0, minus 1, 6.928.
+
+44
+00:03:12,851 --> 00:03:18,375
+The middle row is 1, 0, 10.
+The bottom row is 0, 0, 1.
+
+45
+00:03:18,675 --> 00:03:25,278
+The translation gives a position of 6.93
+centimetres across and 10.00 centimetres up.
+
+46
+00:03:25,278 --> 00:03:29,239
+This matches the trigonometric
+result from Video 2.
+
+47
+00:03:29,239 --> 00:03:33,434
+The rotation block gives an
+orientation of 90 degrees.
+
+48
+00:03:34,034 --> 00:03:37,753
+Kiro's challenge. Given the
+transformation matrix shown,
+
+49
+00:03:37,753 --> 00:03:41,139
+what are the end effector
+position and orientation?
+
+50
+00:03:41,439 --> 00:03:49,728
+A: position 8, 6, orientation 0 degrees.
+B: position 6, 8, orientation 90 degrees.
+
+51
+00:03:49,728 --> 00:03:53,873
+C: position 8, 6, orientation 90 degrees.
+
+52
+00:03:54,173 --> 00:03:56,106
+Pause now if you need more time.
+
+53
+00:03:59,473 --> 00:04:04,400
+Let us check. Theta one is 0
+and theta two is 90 degrees.
+
+54
+00:04:04,400 --> 00:04:10,105
+Link 1 lies along X, and link 2
+points up, so the hand is at 8, 6.
+
+55
+00:04:10,405 --> 00:04:15,529
+The answer is C. The last column
+holds the translation, 8 and 6.
+
+56
+00:04:15,529 --> 00:04:20,332
+The upper left two by two block
+is a rotation of 90 degrees.
+
+57
+00:04:20,632 --> 00:04:25,631
+In practice, a robot controller evaluates
+these products many times per second,
+
+58
+00:04:25,631 --> 00:04:27,972
+to find the hand and plan its motion.
+
+59
+00:04:28,272 --> 00:04:32,570
+To summarise: one matrix gives
+both position and orientation.
+
+60
+00:04:32,570 --> 00:04:35,882
+Multiplying matrices
+chains the links together.
+
+61
+00:04:35,882 --> 00:04:38,982
+The same method extends
+to three dimensions.

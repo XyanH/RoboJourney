@@ -1,0 +1,291 @@
+1
+00:00:00,000 --> 00:00:03,257
+Hi, I'm Kiro. I'm a
+robot arm with two links.
+
+2
+00:00:03,257 --> 00:00:07,889
+I know how long each link is, and
+how far each joint has turned.
+
+3
+00:00:08,189 --> 00:00:12,778
+There is one thing I can't see
+directly, and that is where my hand is.
+
+4
+00:00:12,778 --> 00:00:15,138
+My angles alone do not tell me that.
+
+5
+00:00:15,438 --> 00:00:19,317
+In this video, I'll calculate my
+hand position with trigonometry.
+
+6
+00:00:19,317 --> 00:00:21,525
+That is the second step in our story.
+
+7
+00:00:22,125 --> 00:00:24,972
+We measure positions on graph paper.
+
+8
+00:00:24,972 --> 00:00:30,667
+The X axis runs across, the Y axis
+runs up, and both are in centimetres.
+
+9
+00:00:30,967 --> 00:00:34,862
+The base sits at the origin,
+the point zero, zero.
+
+10
+00:00:34,862 --> 00:00:39,770
+Link 1 is 8 centimetres long,
+and link 2 is 6 centimetres long.
+
+11
+00:00:40,070 --> 00:00:44,201
+Theta one is the angle from
+the X axis up to link 1.
+
+12
+00:00:44,201 --> 00:00:47,776
+Theta two is the angle
+from link 1 to link 2.
+
+13
+00:00:48,076 --> 00:00:53,092
+Positive angles turn anticlockwise,
+the way a clock hand runs backwards.
+
+14
+00:00:53,392 --> 00:00:57,165
+Each joint angle is measured
+from the part before it.
+
+15
+00:00:57,165 --> 00:01:01,934
+That is why theta two is measured
+from link 1, not from the X axis.
+
+16
+00:01:02,534 --> 00:01:04,782
+Start with one link on its own.
+
+17
+00:01:04,782 --> 00:01:09,352
+It has length L, and it sits at
+an angle theta from the X axis.
+
+18
+00:01:09,652 --> 00:01:12,274
+Draw a line from the base to the tip.
+
+19
+00:01:12,274 --> 00:01:15,817
+With the X axis, it forms
+a right-angled triangle.
+
+20
+00:01:16,117 --> 00:01:17,996
+The horizontal side is x.
+
+21
+00:01:17,996 --> 00:01:23,484
+Its length is L times cos theta, using
+the adjacent side of the triangle.
+
+22
+00:01:23,784 --> 00:01:29,662
+The vertical side is y. Its length is L
+times sin theta, using the opposite side.
+
+23
+00:01:29,962 --> 00:01:36,129
+With L equal to 8, and theta equal
+to 30 degrees, x is 8 times cos 30,
+
+24
+00:01:36,129 --> 00:01:42,736
+which is 6.93 centimetres. And y is 8
+times sin 30, which is 4 centimetres.
+
+25
+00:01:43,336 --> 00:01:48,796
+Now add link 2. It starts at the elbow,
+so its angle is measured from link 1.
+
+26
+00:01:49,096 --> 00:01:53,622
+Link 2 points at theta one plus
+theta two from the X axis.
+
+27
+00:01:53,622 --> 00:01:55,183
+Its tip is the hand.
+
+28
+00:01:55,483 --> 00:01:59,852
+So the hand is reached in two
+steps: first to the end of link 1,
+
+29
+00:01:59,852 --> 00:02:01,831
+then along link 2 from there.
+
+30
+00:02:02,131 --> 00:02:08,555
+The horizontal position of the hand is x.
+Link 1 gives L one times cos theta one.
+
+31
+00:02:08,555 --> 00:02:13,076
+Link 2 gives L two times cos
+of theta one plus theta two.
+
+32
+00:02:13,376 --> 00:02:16,713
+Check the equation with theta two at zero.
+
+33
+00:02:16,713 --> 00:02:23,150
+Link 2 then lines up with link 1, and the
+two terms add to give L one plus L two,
+
+34
+00:02:23,150 --> 00:02:24,739
+times cos theta one.
+
+35
+00:02:25,039 --> 00:02:29,767
+The vertical position is y. It is
+found the same way, using sine.
+
+36
+00:02:30,067 --> 00:02:33,064
+These two equations are
+called forward kinematics.
+
+37
+00:02:33,064 --> 00:02:36,780
+Give them the joint angles, and
+they return the hand position.
+
+38
+00:02:37,380 --> 00:02:39,975
+Now the standard worked example.
+
+39
+00:02:39,975 --> 00:02:45,976
+Link 1 is 8 centimetres, link 2 is 6
+centimetres, theta one is 30 degrees,
+
+40
+00:02:45,976 --> 00:02:48,247
+and theta two is 60 degrees.
+
+41
+00:02:48,547 --> 00:02:54,053
+First, theta one plus theta two is
+30 plus 60, which is 90 degrees.
+
+42
+00:02:54,053 --> 00:02:56,436
+So link 2 points straight up.
+
+43
+00:02:56,736 --> 00:03:04,538
+For x, take 8 times cos 30 degrees,
+plus 6 times cos 90 degrees.
+
+44
+00:03:04,538 --> 00:03:12,462
+Cos 30 is about 0.866, and cos 90
+is 0. So x is 6.93 centimetres.
+
+45
+00:03:12,762 --> 00:03:19,606
+For y, take 8 times sin 30 degrees,
+plus 6 times sin 90 degrees.
+
+46
+00:03:19,606 --> 00:03:27,626
+Sin 30 is 0.5, and sin 90 is 1. So y
+is 4, plus 6, which is 10 centimetres.
+
+47
+00:03:27,926 --> 00:03:34,527
+So Kiro's hand is at 6.93 centimetres
+across and 10.00 centimetres up.
+
+48
+00:03:34,527 --> 00:03:37,356
+The hand points at 90 degrees.
+
+49
+00:03:37,956 --> 00:03:39,738
+Kiro's challenge.
+
+50
+00:03:39,738 --> 00:03:47,392
+Link 1 is 8 centimetres, link 2 is 6
+centimetres, theta one is 0 degrees,
+
+51
+00:03:47,392 --> 00:03:53,159
+and theta two is 90 degrees.
+Where is the end effector?
+
+52
+00:03:53,159 --> 00:03:59,135
+A: 14 across, 0 up. B: 8
+across, 6 up. C: 6 across, 8 up.
+
+53
+00:03:59,135 --> 00:04:01,127
+D: 0 across, 14 up.
+
+54
+00:04:01,427 --> 00:04:03,360
+Pause now if you need more time.
+
+55
+00:04:06,727 --> 00:04:12,650
+Let's see. With theta one at 0 degrees,
+link 1 lies flat along the X axis.
+
+56
+00:04:12,650 --> 00:04:18,012
+Now theta two turns link 2 to 90
+degrees, so it points straight up.
+
+57
+00:04:18,312 --> 00:04:25,258
+The answer is B: 8 across and 6 up. Link
+1 runs 8 centimetres along the X axis,
+
+58
+00:04:25,258 --> 00:04:29,127
+and link 2 runs 6
+centimetres up the Y axis.
+
+59
+00:04:29,427 --> 00:04:34,734
+Let us sum up. Forward kinematics turns
+joint angles into a hand position,
+
+60
+00:04:34,734 --> 00:04:37,316
+using sine and cosine for each link.
+
+61
+00:04:37,616 --> 00:04:41,903
+In the next video, Kiro writes
+the same calculation as matrices.
+
+62
+00:04:41,903 --> 00:04:45,453
+That is how engineers handle
+robots with many joints.

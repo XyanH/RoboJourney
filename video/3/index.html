@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video 3: Understand · RoboJourney</title>
+<meta name="description" content="Video 3 for undergraduate and professional audiences: homogeneous transformation matrices and forward kinematics for a 2-link arm.">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <circle cx="8" cy="32" r="6" fill="#fff" stroke="#1F2937" stroke-width="2"/>
+        <line x1="8" y1="32" x2="20" y2="16" stroke="#2F6FDE" stroke-width="5" stroke-linecap="round"/>
+        <line x1="20" y1="16" x2="33" y2="12" stroke="#F28C28" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="33" cy="12" r="4.5" fill="#2EA44F"/>
+      </svg>
+      RoboJourney
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../videos/index.html" aria-current="page">Videos</a></li>
+        <li><a href="../../simulator/index.html">Simulator</a></li>
+        <li><a href="../../reflection/index.html">Reflection</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section aria-labelledby="v-title">
+    <p class="eyebrow">Video 3 of 3, Chapter 3: Understand</p>
+    <h1 id="v-title">The mathematics behind robot motion</h1>
+    <p class="audience">Audience: undergraduate and professional</p>
+    <p class="lede">Each link becomes a reference frame and a homogeneous transformation matrix. Multiplying the matrices gives the hand's position and orientation in one step.</p>
+  </section>
+
+  <div class="kiro-panel" data-kiro="3"></div>
+
+  <section aria-labelledby="watch-title">
+    <h2 id="watch-title">Watch</h2>
+    <div class="video-block">
+      <video data-video data-missing="video3-missing" controls preload="metadata" src="../../assets/video3.mp4" aria-label="Video 3: The mathematics behind robot motion. Narrated, with English subtitles burned in."></video>
+      <div id="video3-missing" class="video-missing" hidden>
+        <p><strong>This video could not be played.</strong> Check that <code>assets/video3.mp4</code> is in the project folder, then reload the page.</p>
+      </div>
+    </div>
+    <p class="video-actions">
+      <a class="btn ghost" data-youtube="3" target="_blank" rel="noopener">Watch on YouTube</a>
+      <span class="placeholder-note"><span class="todo">TODO</span> placeholder link until the unlisted upload is ready.</span>
+    </p>
+  </section>
+
+  <section aria-labelledby="summary-title">
+    <h2 id="summary-title">Learning summary</h2>
+    <p>Each frame is a 2D homogeneous transform: a rotation block in the upper left and a translation column on the right.</p>
+    <div class="formula card">
+      <p data-tex="{}^0T_1 = \mathrm{Rot}(\theta_1)\,\mathrm{Trans}(L_1,0), \qquad {}^1T_2 = \mathrm{Rot}(\theta_2)\,\mathrm{Trans}(L_2,0), \qquad {}^0T_2 = {}^0T_1\,{}^1T_2">⁰T₁ = Rot(θ₁) Trans(L₁, 0), ¹T₂ = Rot(θ₂) Trans(L₂, 0), ⁰T₂ = ⁰T₁ ¹T₂</p>
+    </div>
+    <p>Compose the links left to right: each transform is written in the frame of the one before it. Matrix multiplication does not commute, so the order matters. For the standard example, 0T2 is:</p>
+    <div class="formula card">
+      <p data-tex="{}^0T_2=\begin{bmatrix}0&-1&6.93\\1&0&10.00\\0&0&1\end{bmatrix}">⁰T₂ = [[0, −1, 6.93], [1, 0, 10.00], [0, 0, 1]]</p>
+    </div>
+    <p>The last column is the position, (6.93, 10.00) cm. The upper-left 2×2 block is a rotation of 90°, which is the orientation.</p>
+  </section>
+
+  <section aria-labelledby="terms-title">
+    <h2 id="terms-title">Key terms</h2>
+    <table class="terms">
+      <tbody>
+        <tr><th scope="row">Reference frame</th><td>A coordinate system attached to a link: the base frame 0, the elbow frame 1, and the hand frame 2.</td></tr>
+        <tr><th scope="row">Rotation block</th><td>The upper-left 2×2 part of a homogeneous matrix. Rot(θ) carries the orientation.</td></tr>
+        <tr><th scope="row">Translation</th><td>The last column, Trans(L, 0). It moves the origin along the link.</td></tr>
+        <tr><th scope="row">Homogeneous transform</th><td>A 3×3 matrix that rotates and translates a point in one product.</td></tr>
+        <tr><th scope="row">Composition</th><td>Chaining transforms: 0T2 = 0T1 · 1T2, applied in that order.</td></tr>
+        <tr><th scope="row">Orientation</th><td>The angle of the rotation block, equal to θ₁ + θ₂ for this arm.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="sim-title">
+    <h2 id="sim-title">Try it: frames and matrices</h2>
+    <p>The frames are drawn at the base, the elbow and the hand. The three matrices update as you move the joints.</p>
+    <div data-fk-sim data-level="3" aria-label="Simulator at Level 3"></div>
+  </section>
+
+  <section aria-labelledby="challenges-title">
+    <h2 id="challenges-title">Mini challenges</h2>
+    <p>For each question, predict first. Choose an answer and lock it in. Kiro's arm then moves to show the result, and the explanation follows. You can use the keyboard: Tab to move, Space to choose.</p>
+    <div data-challenges="3"></div>
+  </section>
+
+  <nav class="button-row" aria-label="Previous video">
+    <a class="btn ghost" href="../2/index.html">Previous: Video 2, Calculate</a>
+    <a class="btn ghost" href="../../reflection/index.html">Reflection and references</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>RoboJourney, CSC4702/CCS4702 SEM1 2026/2027, Group 2.</p>
+  </div>
+</footer>
+
+<script src="../../assets/js/kiro.js"></script>
+<script src="../../assets/js/fk-content.js"></script>
+<script src="../../assets/js/fk-simulator.js"></script>
+<script src="../../assets/js/kiro-character.js"></script>
+<script src="../../assets/js/challenges.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../script.js"></script>
+</body>
+</html>

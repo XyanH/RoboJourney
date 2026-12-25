@@ -1,0 +1,25 @@
+{
+  "name": "robojourney",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Forward kinematics videos and website for CSC4702 group project",
+  "scripts": {
+    "install:deps": "npm install",
+    "test": "node --test tests/kiro.test.js tests/layout.test.js",
+    "vendor": "node production/build/vendor.js",
+    "voices": "node production/tts/voices.js",
+    "voice-samples": "node production/tts/voice-samples.js",
+    "docs": "node production/build/docs.js",
+    "tts": "node production/build/tts-all.js",
+    "render": "node production/build/render.js",
+    "poc": "node production/build/render.js --video 2 --only worked --out production/out/poc.mp4",
+    "still": "node production/build/still.js",
+    "overlap": "node production/build/overlap-check.js",
+    "check": "node production/build/check.js",
+    "narration-status": "node production/build/narration-status.js"
+  },
+  "devDependencies": {
+    "katex": "0.16.11",
+    "playwright": "1.49.1"
+  }
+}

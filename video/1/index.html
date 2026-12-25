@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video 1: Discover · RoboJourney</title>
+<meta name="description" content="Video 1 for junior school students: how a robot arm moves, with base, links, joints and the end effector.">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <circle cx="8" cy="32" r="6" fill="#fff" stroke="#1F2937" stroke-width="2"/>
+        <line x1="8" y1="32" x2="20" y2="16" stroke="#2F6FDE" stroke-width="5" stroke-linecap="round"/>
+        <line x1="20" y1="16" x2="33" y2="12" stroke="#F28C28" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="33" cy="12" r="4.5" fill="#2EA44F"/>
+      </svg>
+      RoboJourney
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../videos/index.html" aria-current="page">Videos</a></li>
+        <li><a href="../../simulator/index.html">Simulator</a></li>
+        <li><a href="../../reflection/index.html">Reflection</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section aria-labelledby="v-title">
+    <p class="eyebrow">Video 1 of 3, Chapter 1: Discover</p>
+    <h1 id="v-title">How does a robot arm move?</h1>
+    <p class="audience">Audience: junior school students (ages 13 to 15). No maths needed.</p>
+    <p class="lede">Kiro introduces its arm. It shows how turning the shoulder and the elbow moves the hand, then gives you a question to answer.</p>
+  </section>
+
+  <div class="kiro-panel" data-kiro="1"></div>
+
+  <section aria-labelledby="watch-title">
+    <h2 id="watch-title">Watch</h2>
+    <div class="video-block">
+      <video data-video data-missing="video1-missing" controls preload="metadata" src="../../assets/video1.mp4" aria-label="Video 1: How does a robot arm move? Narrated, with English subtitles burned in."></video>
+      <div id="video1-missing" class="video-missing" hidden>
+        <p><strong>This video could not be played.</strong> Check that <code>assets/video1.mp4</code> is in the project folder, then reload the page.</p>
+      </div>
+    </div>
+    <p class="video-actions">
+      <a class="btn ghost" data-youtube="1" target="_blank" rel="noopener">Watch on YouTube</a>
+      <span class="placeholder-note"><span class="todo">TODO</span> placeholder link until the unlisted upload is ready.</span>
+    </p>
+  </section>
+
+  <section aria-labelledby="summary-title">
+    <h2 id="summary-title">Learning summary</h2>
+    <ul class="card">
+      <li>A robot arm is a chain of links joined by joints. Kiro has a base, two links and a hand.</li>
+      <li>The shoulder (joint 1) sits at the base. Turning it moves the whole arm.</li>
+      <li>The elbow (joint 2) sits between the two links. Turning it moves only the forearm and the hand.</li>
+      <li>The hand, or end effector, is where the arm does its work. Its position depends on both joints.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="terms-title">
+    <h2 id="terms-title">Key terms</h2>
+    <table class="terms">
+      <tbody>
+        <tr><th scope="row">Base</th><td>The fixed bottom of the arm. Kiro's origin, at (0, 0).</td></tr>
+        <tr><th scope="row">Link</th><td>A rigid piece of the arm. Kiro's link 1 is 8 cm and link 2 is 6 cm.</td></tr>
+        <tr><th scope="row">Joint</th><td>The point where one part turns relative to another. Kiro has two.</td></tr>
+        <tr><th scope="row">Shoulder (θ₁)</th><td>Joint 1, at the base. It turns link 1.</td></tr>
+        <tr><th scope="row">Elbow (θ₂)</th><td>Joint 2, at the end of link 1. It bends link 2.</td></tr>
+        <tr><th scope="row">End effector</th><td>The hand, at the far end of link 2 (green).</td></tr>
+        <tr><th scope="row">Anticlockwise</th><td>The positive direction for a joint angle.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="sim-title">
+    <h2 id="sim-title">Try it: move Kiro's joints</h2>
+    <p>Move the shoulder, then the elbow. Watch which parts of the arm move.</p>
+    <div data-fk-sim data-level="1" aria-label="Simulator at Level 1"></div>
+  </section>
+
+  <section aria-labelledby="challenges-title">
+    <h2 id="challenges-title">Mini challenges</h2>
+    <p>For each question, predict first. Choose an answer and lock it in. Kiro's arm then moves to show the result, and the explanation follows. You can use the keyboard: Tab to move, Space to choose.</p>
+    <div data-challenges="1"></div>
+  </section>
+
+  <nav class="button-row" aria-label="Next video">
+    <a class="btn ghost" href="../2/index.html">Next: Video 2, Calculate</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>RoboJourney, CSC4702/CCS4702 SEM1 2026/2027, Group 2.</p>
+  </div>
+</footer>
+
+<script src="../../assets/js/kiro.js"></script>
+<script src="../../assets/js/fk-content.js"></script>
+<script src="../../assets/js/fk-simulator.js"></script>
+<script src="../../assets/js/kiro-character.js"></script>
+<script src="../../assets/js/challenges.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../script.js"></script>
+</body>
+</html>

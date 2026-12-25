@@ -1,0 +1,472 @@
+{
+  "pages": [
+    {
+      "page": "index.html",
+      "viewport": "1440",
+      "shot": "site-tests/screenshots/index-1440.png",
+      "video": null,
+      "problems": []
+    },
+    {
+      "page": "videos/index.html",
+      "viewport": "1440",
+      "shot": "site-tests/screenshots/videos-1440.png",
+      "video": null,
+      "problems": []
+    },
+    {
+      "page": "video/1/index.html",
+      "viewport": "1440",
+      "shot": "site-tests/screenshots/video-1-1440.png",
+      "video": {
+        "hidden": true,
+        "networkState": 3,
+        "readyState": 0,
+        "error": 4,
+        "fallbackShown": true
+      },
+      "problems": []
+    },
+    {
+      "page": "video/2/index.html",
+      "viewport": "1440",
+      "shot": "site-tests/screenshots/video-2-1440.png",
+      "video": {
+        "hidden": true,
+        "networkState": 3,
+        "readyState": 0,
+        "error": 4,
+        "fallbackShown": true
+      },
+      "problems": []
+    },
+    {
+      "page": "video/3/index.html",
+      "viewport": "1440",
+      "shot": "site-tests/screenshots/video-3-1440.png",
+      "video": {
+        "hidden": true,
+        "networkState": 3,
+        "readyState": 0,
+        "error": 4,
+        "fallbackShown": true
+      },
+      "problems": []
+    },
+    {
+      "page": "simulator/index.html",
+      "viewport": "1440",
+      "shot": "site-tests/screenshots/simulator-1440.png",
+      "video": null,
+      "problems": []
+    },
+    {
+      "page": "reflection/index.html",
+      "viewport": "1440",
+      "shot": "site-tests/screenshots/reflection-1440.png",
+      "video": null,
+      "problems": []
+    },
+    {
+      "page": "index.html",
+      "viewport": "390",
+      "shot": "site-tests/screenshots/index-390.png",
+      "video": null,
+      "problems": []
+    },
+    {
+      "page": "videos/index.html",
+      "viewport": "390",
+      "shot": "site-tests/screenshots/videos-390.png",
+      "video": null,
+      "problems": []
+    },
+    {
+      "page": "video/1/index.html",
+      "viewport": "390",
+      "shot": "site-tests/screenshots/video-1-390.png",
+      "video": {
+        "hidden": true,
+        "networkState": 3,
+        "readyState": 0,
+        "error": 4,
+        "fallbackShown": true
+      },
+      "problems": []
+    },
+    {
+      "page": "video/2/index.html",
+      "viewport": "390",
+      "shot": "site-tests/screenshots/video-2-390.png",
+      "video": {
+        "hidden": true,
+        "networkState": 3,
+        "readyState": 0,
+        "error": 4,
+        "fallbackShown": true
+      },
+      "problems": []
+    },
+    {
+      "page": "video/3/index.html",
+      "viewport": "390",
+      "shot": "site-tests/screenshots/video-3-390.png",
+      "video": {
+        "hidden": true,
+        "networkState": 3,
+        "readyState": 0,
+        "error": 4,
+        "fallbackShown": true
+      },
+      "problems": []
+    },
+    {
+      "page": "simulator/index.html",
+      "viewport": "390",
+      "shot": "site-tests/screenshots/simulator-390.png",
+      "video": null,
+      "problems": []
+    },
+    {
+      "page": "reflection/index.html",
+      "viewport": "390",
+      "shot": "site-tests/screenshots/reflection-390.png",
+      "video": null,
+      "problems": []
+    }
+  ],
+  "simulator": {
+    "standardL1": "The hand is 6.93 cm right and 10.00 cm up of the base. Position (x, y) = (6.93, 10.00) cm. Orientation: 90.00° anticlockwise from the X axis.",
+    "standardL2": "Position (x, y) = (6.93, 10.00) cm. 𝑥 = 𝐿 1 cos ⁡ 𝜃 1 + 𝐿 2 cos ⁡ ( 𝜃 1 + 𝜃 2 ) x=L 1 ​ cosθ 1 ​ +L 2 ​ cos(θ 1 ​ +θ 2 ​ ) 𝑥 = 8 cos ⁡ 3 0 ∘ + 6 cos ⁡ 9 0 ∘ x=8cos30 ∘ +6cos90 ∘ 𝑥 = 6.93 + 0.00 = 6.93 cm x=6.93+0.00=6.93 cm 𝑦 = 𝐿 1 sin ⁡ 𝜃 1 + 𝐿 2 sin ⁡ ( 𝜃 1 + 𝜃 2 ) y=L 1 ​ sinθ 1 ​ +L 2 ​ sin(θ 1 ​ +θ 2 ​ ) 𝑦 = 8 sin ⁡ 3 0 ∘ + 6 sin ⁡ 9 0 ∘ y=8sin30 ∘ +6sin90 ∘ 𝑦 = 4.00 + 6.00 = 10.00 cm y=4.00+6.00=10.00 cm 𝜑 = 𝜃 1 + 𝜃 2 = 9 0 ∘ φ=θ 1 ​ +θ 2 ​ =90 ∘",
+    "T02": [
+      0,
+      -1,
+      6.93,
+      1,
+      0,
+      10,
+      0,
+      0,
+      1
+    ],
+    "matrixLabels": [
+      "⁰T₁ = Rot(θ₁) · Trans(L₁, 0)",
+      "¹T₂ = Rot(θ₂) · Trans(L₂, 0)",
+      "⁰T₂ = ⁰T₁ · ¹T₂"
+    ],
+    "zeroNinety": "Frames are drawn at the base (0), the elbow (1) and the hand (2).\n\nThe product is \n0\n𝑇\n2\n=\n0\n𝑇\n1\n×\n1\n𝑇\n2\n0\nT\n2\n\t​\n\n=\n0\nT\n1\n\t​\n\n×\n1\nT\n2\n\t​\n\n.\n\n⁰T₁ = Rot(θ₁) · Trans(L₁, 0)\n1.00\t0.00\t8.00\n0.00\t1.00\t0.00\n0.00\t0.00\t1.00\n¹T₂ = Rot(θ₂) · Trans(L₂, 0)\n0.00\t−1.00\t0.00\n1.00\t0.00\t6.00\n0.00\t0.00\t1.00\n⁰T₂ = ⁰T₁ · ¹T₂\n0.00\t−1.00\t8.00\n1.00\t0.00\t6.00\n0.00\t0.00\t1.00\n\nPosition is the last column of ⁰T₂: (8.00, 6.00) cm.\n\nOrientation is the angle of the rotation block: 90.00°.",
+    "afterSlider": "Shoulder 0°, elbow 60°. My hand is at (11.00, 5.20) cm.",
+    "canvasInkPixels": 54036
+  },
+  "challenges": [
+    {
+      "level": 1,
+      "rows": [
+        {
+          "id": "L1-1",
+          "picked": "B",
+          "correct": "B",
+          "verdict": "Correct. You predicted B (The elbow joint).",
+          "why": "",
+          "bubble": "Yes, that is the one!",
+          "explanation": "Rotating the elbow changes the forearm's orientation while the upper arm stays where it is."
+        },
+        {
+          "id": "L1-2",
+          "picked": "B",
+          "correct": "A",
+          "verdict": "Not quite. You predicted B (Down). The answer is A (Up).",
+          "why": "Down is a 90° clockwise turn. Kiro counts positive angles anticlockwise, so the shoulder turn goes the other way.",
+          "bubble": "Close. Watch me move and check again.",
+          "explanation": "Anticlockwise is positive. A 90° anticlockwise turn from the X axis points up, and the hand ends at (0.00, 14.00) cm."
+        },
+        {
+          "id": "L1-3",
+          "picked": "C",
+          "correct": "C",
+          "verdict": "Correct. You predicted C (The upper arm, forearm and hand all move).",
+          "why": "",
+          "bubble": "That is it. Watch my arm agree with you.",
+          "explanation": "The elbow angle is measured from link 1, not from the X axis. When the shoulder turns link 1, link 2 turns with it, and the 45° bend stays the same. The hand moves from (12.24, 4.24) cm to (5.66, 11.66) cm."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "rows": [
+        {
+          "id": "L2-1",
+          "picked": "B",
+          "correct": "B",
+          "verdict": "Correct. You predicted B ((8, 6) cm).",
+          "why": "",
+          "bubble": "Yes, the trigonometry checks out!",
+          "explanation": "Link 1 extends 8 cm along the X axis. Link 2 is then turned 90°, so it extends 6 cm along the Y axis. The hand is at (8, 6) cm."
+        },
+        {
+          "id": "L2-2",
+          "picked": "A",
+          "correct": "B",
+          "verdict": "Not quite. You predicted A (9.93 cm). The answer is B (6.93 cm).",
+          "why": "9.93 = 8 cos 30° + 6 cos 60°. This treats θ₂ as the angle of link 2. Link 2 is measured from link 1, so its real angle is θ₁ + θ₂ = 90°, and cos 90° = 0.",
+          "bubble": "Close. Check which angle each link uses.",
+          "explanation": "x = 8 cos 30° + 6 cos 90° = 6.93 + 0 = 6.93 cm. Link 2 uses θ₁ + θ₂ = 90°, so it adds nothing to x."
+        },
+        {
+          "id": "L2-3",
+          "picked": "A",
+          "correct": "A",
+          "verdict": "Correct. You predicted A ((6, 8) cm).",
+          "why": "",
+          "bubble": "That is right. Keep the angles straight.",
+          "explanation": "Link 1 points up and ends at (0, 8) cm. Link 2 points right, because θ₁ + θ₂ = 0°. So the hand is 6 cm further right, at (6, 8) cm."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "rows": [
+        {
+          "id": "L3-1",
+          "picked": "C",
+          "correct": "C",
+          "verdict": "Correct. You predicted C (Position (8, 6), orientation 90°).",
+          "why": "",
+          "bubble": "Correct. The matrix agrees.",
+          "explanation": "The last column holds the position: (8, 6). The upper-left 2×2 block is a 90° rotation, so the orientation is 90°."
+        },
+        {
+          "id": "L3-2",
+          "picked": "A",
+          "correct": "B",
+          "verdict": "Not quite. You predicted A (45°). The answer is B (0°).",
+          "why": "45° is θ₁ alone. Orientation is the rotation of both joints together, Rot(θ₁ + θ₂).",
+          "bubble": "Close. Watch the frames move.",
+          "explanation": "The orientation is θ₁ + θ₂ = 45° + (−45°) = 0°. The rotation block of 0T2 is then the identity matrix, so the hand points along the X axis."
+        },
+        {
+          "id": "L3-3",
+          "picked": "A",
+          "correct": "A",
+          "verdict": "Correct. You predicted A (0T2 = 0T1 × 1T2).",
+          "why": "",
+          "bubble": "That is it. You read the matrix well.",
+          "explanation": "0T1 places the elbow frame in the base frame. 1T2 places the hand in the elbow frame, so it multiplies on the right. At the standard pose the product gives (6.93, 10.00) cm."
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "layout": [
+    {
+      "viewport": "1280x720 @1",
+      "canvas": [
+        496,
+        496
+      ],
+      "centreVsMain": -244,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "1280x720 @1.25",
+      "canvas": [
+        496,
+        496
+      ],
+      "centreVsMain": -244,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "1280x720 @1.5",
+      "canvas": [
+        496,
+        496
+      ],
+      "centreVsMain": -244,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "1093x614 @1",
+      "canvas": [
+        496,
+        496
+      ],
+      "centreVsMain": -244,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "1093x614 @1.25",
+      "canvas": [
+        496,
+        496
+      ],
+      "centreVsMain": -244,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "1093x614 @1.5",
+      "canvas": [
+        496,
+        496
+      ],
+      "centreVsMain": -244,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "1229x691 @1",
+      "canvas": [
+        496,
+        496
+      ],
+      "centreVsMain": -244,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "1229x691 @1.25",
+      "canvas": [
+        496,
+        496
+      ],
+      "centreVsMain": -244,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "1229x691 @1.5",
+      "canvas": [
+        496,
+        496
+      ],
+      "centreVsMain": -244,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "1920x950 @1",
+      "canvas": [
+        496,
+        496
+      ],
+      "centreVsMain": -244,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "1920x950 @1.25",
+      "canvas": [
+        496,
+        496
+      ],
+      "centreVsMain": -244,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "1920x950 @1.5",
+      "canvas": [
+        496,
+        496
+      ],
+      "centreVsMain": -244,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "1024x700 @1",
+      "canvas": [
+        467,
+        467
+      ],
+      "centreVsMain": -231,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "1024x700 @1.25",
+      "canvas": [
+        467,
+        467
+      ],
+      "centreVsMain": -231,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "1024x700 @1.5",
+      "canvas": [
+        467,
+        467
+      ],
+      "centreVsMain": -231,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "768x1000 @1",
+      "canvas": [
+        544,
+        544
+      ],
+      "centreVsMain": 0,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "768x1000 @1.25",
+      "canvas": [
+        544,
+        544
+      ],
+      "centreVsMain": 0,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "768x1000 @1.5",
+      "canvas": [
+        544,
+        544
+      ],
+      "centreVsMain": 0,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "390x844 @1",
+      "canvas": [
+        318,
+        318
+      ],
+      "centreVsMain": 0,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "390x844 @1.25",
+      "canvas": [
+        318,
+        318
+      ],
+      "centreVsMain": 0,
+      "overflow": 0,
+      "ok": true
+    },
+    {
+      "viewport": "390x844 @1.5",
+      "canvas": [
+        318,
+        318
+      ],
+      "centreVsMain": 0,
+      "overflow": 0,
+      "ok": true
+    }
+  ]
+}

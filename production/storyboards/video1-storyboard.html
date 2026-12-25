@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Video 1 storyboard</title>
+<style>
+  @page { size: A4 landscape; margin: 12mm; }
+  body { font-family: 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif; color: #1F2937; margin: 0; font-size: 12px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .meta { color: #6B7280; margin-bottom: 14px; }
+  .scene { break-inside: avoid; page-break-inside: avoid; border: 1px solid #E5E0D2; border-radius: 8px;
+    padding: 10px; margin-bottom: 14px; display: grid; grid-template-columns: 46% 1fr; gap: 10px; }
+  .head { grid-column: 1 / -1; display: flex; gap: 10px; align-items: baseline; }
+  .num { background: #7C3AED; color: #fff; border-radius: 12px; padding: 1px 8px; font-weight: 700; }
+  .name { font-weight: 700; font-size: 14px; }
+  .time { color: #6B7280; margin-left: auto; }
+  img { width: 100%; border: 1px solid #E5E0D2; }
+  h4 { margin: 0 0 6px; color: #6B7280; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  p { margin: 0 0 6px; line-height: 1.4; }
+  .screen { list-style: none; padding: 0; margin: 0; grid-column: 1 / -1; color: #374151; }
+  .screen li { margin: 2px 0; }
+  .when { color: #2F6FDE; font-weight: 700; }
+</style></head>
+<body>
+<h1>Video 1: How Does a Robot Arm Move?</h1>
+<div class="meta">Junior school (ages 13-15) · 4:22 · storyboard, one still per scene (taken 60% through the scene)</div>
+<section class="scene">
+  <div class="head"><span class="num">1</span><span class="name">Meet Kiro</span>
+  <span class="time">0:00.0 to 0:28.5</span></div>
+  <img src="video1/scene-01.png" alt="Still at 0:17.1">
+  <div class="narr"><h4>Narration</h4><p>Hi! I'm Kiro, and I'm a robot arm. Today I want to show you how a robot arm moves its hand.</p><p>Look at me. I have a base, two bendy parts, and a hand at the end. Let's find out how they work together.</p><p>This video is the first of three chapters. We begin with how the parts move, then we calculate where the hand is, and then we learn the maths behind it.</p><p>Robot arms are not only for science labs. You may have seen one already. Let me show you where.</p></div>
+  <ul class="screen"><li><span class="when">i1</span> Meet Kiro</li><li><span class="when">i4</span> Three chapters 1. Discover: how the arm moves 2. Calculate: where the hand is 3. Understand: the maths</li></ul>
+</section>
+<section class="scene">
+  <div class="head"><span class="num">2</span><span class="name">Robot arms in the real world</span>
+  <span class="time">0:28.5 to 1:10.0</span></div>
+  <img src="video1/scene-02.png" alt="Still at 0:53.4">
+  <div class="narr"><h4>Narration</h4><p>Factories use robot arms to weld, paint and pick up parts, all day long.</p><p>Factory arms can work for hours without a break, and they repeat the same movement very precisely.</p><p>In hospitals, surgeons use robot arms with very small tools, for careful operations.</p><p>The arm makes small, steady movements, and the surgeon controls them from a console.</p><p>On Mars, a rover uses its arm to hold a camera and to pick up rock samples.</p><p>Small arms that sit on a desk are used in classrooms, so students can try robot motion for themselves.</p><p>Every one of these arms has the same basic parts. Let us look at them.</p></div>
+  <ul class="screen"><li><span class="when">r1</span> Factory</li><li><span class="when">r2</span> Surgery</li><li><span class="when">r3</span> Mars rover</li></ul>
+</section>
+<section class="scene">
+  <div class="head"><span class="num">3</span><span class="name">Base, links, joints and end effector</span>
+  <span class="time">1:10.0 to 2:07.1</span></div>
+  <img src="video1/scene-03.png" alt="Still at 1:44.2">
+  <div class="narr"><h4>Narration</h4><p>Every arm has a base. It is fixed to a table or the floor, so it stays in one place.</p><p>Links are the rigid parts between joints. Kiro has two links, and they never bend.</p><p>A joint is where two parts meet and can turn. Kiro has two joints. Its hand is at the end.</p><p>A joint's angle tells you how far that joint has turned from its starting position.</p><p>The joints are the only places where Kiro can turn, so they decide how the arm moves.</p><p>Here is a human arm for comparison. Your shoulder is joint one, and your upper arm is link one. Your elbow is joint two, your forearm is link two, and your hand is the end effector.</p><p>Real robot arms have motors at their joints. Those motors do the job your muscles do in your shoulder and elbow.</p><p>Together, the base, the links, the joints and the end effector make up the whole arm.</p></div>
+  <ul class="screen"><li><span class="when">p4</span> Your arm and Kiro's arm Shoulder = joint 1 Upper arm = link 1 Elbow = joint 2 Forearm = link 2 Hand = end effector</li></ul>
+</section>
+<section class="scene">
+  <div class="head"><span class="num">4</span><span class="name">Joints move the hand</span>
+  <span class="time">2:07.1 to 2:56.5</span></div>
+  <img src="video1/scene-04.png" alt="Still at 2:36.7">
+  <div class="narr"><h4>Narration</h4><p>Watch what happens when Kiro turns its first joint, the shoulder.</p><p>The whole arm swings around. Every part after the shoulder moves too, so the hand travels a long way.</p><p>Picture the hand as a pen. The dashed line shows the path it has drawn so far.</p><p>Now Kiro turns only its elbow. Only the forearm swings, and the hand moves in a new direction.</p><p>The hand now moves in a smaller arc, because only the forearm is swinging.</p><p>A joint moves everything beyond it. That is why the joint angles decide where the hand ends up.</p><p>Try it on your own arm. Turn your shoulder and your whole arm moves. Bend your elbow, and only your forearm moves.</p><p>Use the same idea whenever a robot needs to reach something. Choose the joint, and the hand follows.</p></div>
+  <ul class="screen"><li><span class="when">mv1</span> Shoulder turns Joint 1 moves the whole arm.</li><li><span class="when">mv3</span> Elbow turns Joint 2 moves only the forearm.</li><li><span class="when">mv4</span> The hand Its path is the dashed line.</li></ul>
+</section>
+<section class="scene">
+  <div class="head"><span class="num">5</span><span class="name">Kiro's Challenge #1</span>
+  <span class="time">2:56.5 to 3:53.6</span></div>
+  <img src="video1/scene-05.png" alt="Still at 3:30.8">
+  <div class="narr"><h4>Narration</h4><p>Kiro's challenge. Which joint should Kiro rotate if it wants to move only its forearm, while keeping its upper arm still?</p><p>A: the shoulder joint. B: the elbow joint. C: both joints.</p><p>Make your prediction now. Say your answer out loud before you see the answer.</p><p>Pause now if you need more time.</p><p>Let's test the shoulder first. Turning it swings the whole arm, so the upper arm moves too. That is not what Kiro wants.</p><p>Let's see. Kiro turns only the elbow. The upper arm stays still, and only the forearm moves.</p><p>The answer is B, the elbow joint. Turning the elbow changes the forearm's direction. The upper arm stays still, because it is joined to the shoulder.</p><p>The rule is simple: to move a part, turn the joint at its start, because that joint moves everything after it.</p></div>
+  <ul class="screen"><li><span class="when">ch1</span> Kiro's Challenge #1 Which joint should Kiro rotate to move only its forearm? A. Shoulder joint B. Elbow joint C. Both joints</li><li><span class="when">pause</span> Pause now if you need more time.</li><li><span class="when">exp</span> Answer: B, the elbow joint Only the forearm swings.</li></ul>
+</section>
+<section class="scene">
+  <div class="head"><span class="num">6</span><span class="name">Summary and next chapter</span>
+  <span class="time">3:53.6 to 4:22.2</span></div>
+  <img src="video1/scene-06.png" alt="Still at 4:10.8">
+  <div class="narr"><h4>Narration</h4><p>Let's remember. A robot arm has a base, links, joints, and an end effector.</p><p>Turning a joint moves every part after it. The joint angles decide where the hand goes.</p><p>This idea is called forward kinematics. It means finding the hand position from the joint angles.</p><p>But how does Kiro know exactly where its hand is? In the next video, Kiro learns to calculate it, using angles and trigonometry.</p></div>
+  <ul class="screen"><li><span class="when">sm1</span> Learning summary Base, links, joints, end effector A joint moves everything after it Joint angles set the hand position</li><li><span class="when">sm4</span> Next: Video 2, Calculate</li></ul>
+</section>
+</body></html>

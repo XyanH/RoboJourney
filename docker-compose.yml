@@ -1,0 +1,18 @@
+# Usage (from the repo root):
+#   docker compose build
+#   docker compose run --rm app npm run <step>
+# The repo is mounted at /work. node_modules lives in a named volume so the
+# host folder gets no installed packages. The API key comes from .env.
+services:
+  app:
+    build: .
+    image: robojourney-render:latest
+    working_dir: /work
+    env_file: .env
+    shm_size: "2gb"
+    volumes:
+      - .:/work
+      - nodemods:/work/node_modules
+
+volumes:
+  nodemods: {}

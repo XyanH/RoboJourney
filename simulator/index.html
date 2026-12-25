@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulator · RoboJourney</title>
+<meta name="description" content="Move Kiro's shoulder and elbow and read the hand position at three levels: position, trigonometry and matrices.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <circle cx="8" cy="32" r="6" fill="#fff" stroke="#1F2937" stroke-width="2"/>
+        <line x1="8" y1="32" x2="20" y2="16" stroke="#2F6FDE" stroke-width="5" stroke-linecap="round"/>
+        <line x1="20" y1="16" x2="33" y2="12" stroke="#F28C28" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="33" cy="12" r="4.5" fill="#2EA44F"/>
+      </svg>
+      RoboJourney
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../videos/index.html">Videos</a></li>
+        <li><a href="index.html" aria-current="page">Simulator</a></li>
+        <li><a href="../reflection/index.html">Reflection</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section aria-labelledby="sim-title">
+    <p class="eyebrow">Interactive</p>
+    <h1 id="sim-title">Forward kinematics simulator</h1>
+    <p class="lede">Move Kiro's shoulder (θ₁) and elbow (θ₂). Pick a readout level to see the hand position in words, as trig equations, or as matrices.</p>
+  </section>
+
+  <div class="kiro-panel" data-kiro="sim"></div>
+
+  <section aria-labelledby="try-title">
+    <h2 id="try-title">Try it</h2>
+    <div data-fk-sim data-level="1" data-toggle="yes" aria-label="Forward kinematics simulator"></div>
+  </section>
+
+  <section aria-labelledby="explain-title">
+    <h2 id="explain-title">How the simulator works</h2>
+    <p>The arm has two links. Link 1 (blue, 8 cm) turns about the base by θ₁. Link 2 (orange, 6 cm) turns about the elbow by θ₂, measured from link 1. The hand is the green end effector at the end of link 2.</p>
+    <p>The hand position is the sum of the two links. Link 1 gives 8 cos θ₁ and 8 sin θ₁. Link 2 adds 6 cos(θ₁ + θ₂) and 6 sin(θ₁ + θ₂). The Level 3 readout gives the same numbers as matrices: the last column of 0T2 is the hand position.</p>
+    <p>Try the standard example (30°, 60°). The hand lands at (6.93, 10.00) cm, pointing at 90°. Then set θ₂ to 0° and watch the arm straighten.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>RoboJourney, CSC4702/CCS4702 SEM1 2026/2027, Group 2.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/kiro.js"></script>
+<script src="../assets/js/fk-content.js"></script>
+<script src="../assets/js/fk-simulator.js"></script>
+<script src="../assets/js/kiro-character.js"></script>
+<script src="../assets/js/challenges.js"></script>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../script.js"></script>
+</body>
+</html>

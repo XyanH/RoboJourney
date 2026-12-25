@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboJourney: Exploring Forward Kinematics</title>
+<meta name="description" content="How does a robot know where its hand is? Three videos and an interactive simulator on forward kinematics of a 2-link robot arm.">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <circle cx="8" cy="32" r="6" fill="#fff" stroke="#1F2937" stroke-width="2"/>
+        <line x1="8" y1="32" x2="20" y2="16" stroke="#2F6FDE" stroke-width="5" stroke-linecap="round"/>
+        <line x1="20" y1="16" x2="33" y2="12" stroke="#F28C28" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="33" cy="12" r="4.5" fill="#2EA44F"/>
+      </svg>
+      RoboJourney
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="videos/index.html">Videos</a></li>
+        <li><a href="simulator/index.html">Simulator</a></li>
+        <li><a href="reflection/index.html">Reflection</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="title">
+    <p class="eyebrow">CSC4702/CCS4702 SEM1 2026/2027, Group 2</p>
+    <h1 id="title">RoboJourney: Exploring Forward Kinematics</h1>
+    <p class="question">How does a robot know where its hand is?</p>
+    <p class="lede">Kiro is a robot arm with two links. It knows its joint angles and link lengths, and it wants to find its hand. Three videos follow Kiro from simple ideas to full matrix maths, and a simulator lets you move Kiro yourself.</p>
+    <div class="button-row">
+      <a class="btn" href="video/1/index.html">Start with Video 1</a>
+      <a class="btn ghost" href="simulator/index.html">Open the simulator</a>
+    </div>
+  </section>
+
+  <div class="kiro-panel" data-kiro="home"></div>
+
+  <section aria-labelledby="objectives-title">
+    <h2 id="objectives-title">What you will learn</h2>
+    <ul class="card">
+      <li>Name the parts of a robot arm: base, links, joints and end effector.</li>
+      <li>Work out the hand position of a 2-link arm from its joint angles, using sine and cosine.</li>
+      <li>Write each link as a transformation matrix, multiply them, and read the position and orientation from the result.</li>
+      <li>Predict how the hand moves before you test it, and check your prediction with the simulator.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="overview-title">
+    <h2 id="overview-title">Forward kinematics in one idea</h2>
+    <p>Forward kinematics takes the joint angles and works out where the end effector (the hand) is. Kiro has two joints. The shoulder angle, θ₁, turns link 1 about the base. The elbow angle, θ₂, bends link 2 relative to link 1. Given both angles and the link lengths, the hand position follows.</p>
+    <p>Kiro's standard example uses θ₁ = 30° and θ₂ = 60°, with link 1 at 8 cm and link 2 at 6 cm. The hand ends at (6.93, 10.00) cm, pointing at 90°. Every level of the project uses that same example.</p>
+    <div class="formula card" aria-label="Forward kinematics equations for the 2-link arm">
+      <p data-tex="x = L_1\cos\theta_1 + L_2\cos(\theta_1+\theta_2), \qquad y = L_1\sin\theta_1 + L_2\sin(\theta_1+\theta_2)">x = L₁ cos θ₁ + L₂ cos(θ₁ + θ₂),&nbsp; y = L₁ sin θ₁ + L₂ sin(θ₁ + θ₂)</p>
+    </div>
+    <table class="terms" aria-label="Kiro's robot model">
+      <tbody>
+        <tr><th scope="row">Robot type</th><td>2-link planar arm with two revolute (turning) joints</td></tr>
+        <tr><th scope="row">Link 1 (blue)</th><td>8 cm, from the base to the elbow</td></tr>
+        <tr><th scope="row">Link 2 (orange)</th><td>6 cm, from the elbow to the hand</td></tr>
+        <tr><th scope="row">End effector (green)</th><td>The hand, at the end of link 2</td></tr>
+        <tr><th scope="row">Angles</th><td>θ₁ and θ₂ in degrees, anticlockwise is positive</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="story-title">
+    <h2 id="story-title">Kiro's story in three chapters</h2>
+    <div class="grid">
+      <article class="card level-swatch-1 story-step">
+        <p class="num">Chapter 1: Discover</p>
+        <h3>How does an arm move?</h3>
+        <p>Kiro learns the parts of an arm and how each joint moves the hand. No maths needed.</p>
+        <p><a href="video/1/index.html">Video 1 page</a></p>
+      </article>
+      <article class="card level-swatch-2 story-step">
+        <p class="num">Chapter 2: Calculate</p>
+        <h3>Where is the hand?</h3>
+        <p>Kiro uses angles and trigonometry to get the hand's x and y position.</p>
+        <p><a href="video/2/index.html">Video 2 page</a></p>
+      </article>
+      <article class="card level-swatch-3 story-step">
+        <p class="num">Chapter 3: Understand</p>
+        <h3>The matrix view</h3>
+        <p>Kiro writes each link as a transformation matrix. Multiplying them gives the hand's position and orientation.</p>
+        <p><a href="video/3/index.html">Video 3 page</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="team" aria-labelledby="team-title">
+    <h2 id="team-title">Team</h2>
+    <!-- TODO: replace the three placeholder names with the real team names before submission. -->
+    <p class="todo-note"><span class="todo">TODO</span> Team names are placeholders.</p>
+    <ul>
+      <li>Member 1 (Video 1)</li>
+      <li>Member 2 (Video 2)</li>
+      <li>Member 3 (Video 3)</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>RoboJourney, CSC4702/CCS4702 SEM1 2026/2027, Group 2. Works offline: open any page by double-clicking its index.html.</p>
+  </div>
+</footer>
+
+<script src="assets/js/kiro.js"></script>
+<script src="assets/js/fk-content.js"></script>
+<script src="assets/js/fk-simulator.js"></script>
+<script src="assets/js/kiro-character.js"></script>
+<script src="assets/js/challenges.js"></script>
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
