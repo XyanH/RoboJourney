@@ -18,9 +18,9 @@
     // The one place for placeholder links. Replace each TODO with the unlisted
     // YouTube link once the owner uploads the final MP4s. Pages read these at load.
     youtube: {
-      1: 'https://youtu.be/TODO-VIDEO-1',
-      2: 'https://youtu.be/TODO-VIDEO-2',
-      3: 'https://youtu.be/TODO-VIDEO-3'
+      1: 'https://youtu.be/BddEhQIajgw',
+      2: 'https://youtu.be/eY8o-OS5fXc',
+      3: 'https://youtu.be/b2o8utxkJkE'
     }
   };
 
