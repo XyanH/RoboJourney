@@ -1,66 +1,83 @@
-# RoboJourney reflection report
+# RoboJourney: Exploring Forward Kinematics
 
-CSC4702/CCS4702 SEM1 2026/2027, Group 2. Members: [Member 1] (Video 1), [Member 2] (Video 2), [Member 3] (Video 3), [Member 4] (website and simulator).
+## Group Reflection Report
 
-## Topic and why we chose it
+**Course:** CSC4702/CCS4702 Robotics
+**Academic Session:** Semester 1, 2026/2027
+**Group:** 2
+**Lecturer:** Ts. Dr. Nazleen Syahira Binti Mohd Suhaimi
 
-We chose forward kinematics of a two-link planar robot arm: given the joint angles, where is the hand? The idea is concrete enough to draw and calculate, and it leads from school trigonometry to the matrix methods used in undergraduate robotics.
+**Group Members:**
 
-Our robot is Kiro, a two-link arm with links of 8 cm and 6 cm. The three videos follow Kiro through Discover (how the arm moves), Calculate (where the hand is) and Understand (the matrix mathematics).
+- Hong Xyan
+- Yap Zi Yan
+- Chung Hao Jun
+- Harrendrapathy A/L Pupathy
 
-## Outreach intent
+## 1.0 Topic Selection and Outreach Intent
 
-We want each viewer to finish a video able to explain how a robot arm finds its hand, and to check that claim with the simulator. Each video should stand alone.
+Our group selected forward kinematics of a two-link planar robot arm because it is a fundamental concept in robotics that can be explained at different levels of difficulty. The main question behind our project is: How does a robot know where its hand is?
 
-## How we adapted the communication
+We introduced Kiro, a robot arm with two links measuring 8 cm and 6 cm. Through three interconnected educational videos and an interactive website, we aim to make robotics more accessible to learners with different educational backgrounds.
 
-**Video 1, junior school (ages 13 to 15).** This video uses no equations. Kiro compares its parts with a human arm: shoulder is joint 1, upper arm is link 1, elbow is joint 2, forearm is link 2, and the hand is the end effector. The main lesson is that a joint moves every part beyond it. Challenge #1 asks which joint moves only the forearm. The answer is the elbow. The opening shows factory, surgical and Mars rover arms, drawn in code, and Kiro speaks in a playful, direct tone.
+Our outreach objective is to help learners understand robotics through visual explanations, mathematical examples and hands-on exploration rather than memorising equations alone.
 
-**Video 2, high school.** This video introduces coordinate axes, anticlockwise angles, and sine and cosine. It starts with one link: 8 cm at 30° gives x = 6.93 cm and y = 4.00 cm. Then it adds link 2 and states the two-link equations, explaining why θ₂ is measured from link 1. The video ends on the standard example, (6.93, 10.00) cm.
+## 2.0 Communication Adaptation
 
-**Video 3, undergraduate and professional.** The tone is more formal. Each link carries a reference frame, and the frames are multiplied in order: ⁰T₂ = ⁰T₁ × ¹T₂. Matrix multiplication does not commute, so link order matters. The final matrix returns (6.93, 10.00) and a 90° rotation.
+### Chapter 1: Discover — Junior School
 
-## How the three videos connect
+The first video introduces robotics without complex mathematics. Kiro compares its components to a human arm, including the shoulder, elbow, upper arm, forearm and hand. Simple animations and real-world illustrations help younger learners understand how robot joints affect movement.
 
-We kept one robot, one colour scheme (blue link 1, orange link 2, green end effector) and one worked example. The numbers from Video 2 return in Video 3 as the output of a matrix product, so viewers see the same answer with more mathematics behind it.
+### Chapter 2: Calculate — High School
 
-## Predict, Observe, Explain
+The second video introduces coordinate systems, joint angles, sine and cosine. Learners begin with a single link before progressing to a two-link robot arm. A worked example demonstrates how the end-effector position can be calculated as (6.93, 10.00) cm.
 
-Each mini challenge follows the Predict, Observe, Explain method from the brief. The video pauses for a prediction, the arm moves to show the result, and Kiro explains why. The website uses the same sequence, and each wrong option has its own explanation.
+### Chapter 3: Understand — Undergraduate and Professional
 
-## The website
+The third video introduces reference frames and homogeneous transformation matrices. It explains how matrix multiplication determines the position and orientation of the end effector. The same worked example is used to connect trigonometric calculations with matrix-based forward kinematics.
 
-The site uses plain HTML, CSS and JavaScript, with no build step and no CDN. The simulator has sliders for both joints, and its readout grows with each level: hand position, then trigonometric equations, then the 3 × 3 matrix. There are nine challenges, three per level, and Kiro speaks through scripted lines. [TODO: add the result of the offline test.]
+## 3.0 Learning Continuity and Engagement
 
-## How we made the videos
+All three videos use the same robot character, colour scheme, link lengths and standard example. This creates continuity while gradually increasing the mathematical difficulty.
 
-Each scene is an animated web page that draws Kiro with the same robot code as the simulator. A headless browser captures frames at 1920 × 1080 and 30 frames per second. FFmpeg joins them with the narration into an MP4 and burns in English subtitles. The narration is a synthetic fish.audio voice. Each line's audio is regenerated only when its text changes, to stay within the free tier.
+We also applied the Predict, Observe and Explain approach. Learners first make a prediction, observe the robot's movement and then receive an explanation. English subtitles support accessibility and help learners follow the narration.
 
-We traded a synthetic voice and drawn scenes for live footage. This let the videos and the website share one robot model and one set of numbers.
+## 4.0 Interactive Learning Platform
 
-## What worked
+RoboJourney was developed using HTML, CSS and JavaScript. The website includes educational videos, learning summaries, key terms, an interactive simulator and nine mini challenges.
 
-The shared robot model kept drawings and numbers consistent, and the same worked example at every level made the progression easy to follow.
+The simulator allows learners to adjust both joint angles and observe changes in the robot's position and orientation. Three learning levels provide different amounts of mathematical information.
 
-## Limitations
+Kiro also provides scripted hints and explanations. Unlike an AI chatbot, scripted responses allow the team to control the accuracy and suitability of the educational content.
 
-The narration is synthetic, the scenes are drawn, and the real-world arms are illustrations. Video 1 runs 4:22, a little under the 4:30 blueprint outline. We have not yet tested the videos or the site with students in the target age groups. [TODO: add if done.]
+The platform was designed to support offline learning through locally stored resources.
 
-## What we would improve
+## 5.0 Development, Testing and Deployment
 
-We would test each video with students at its level and revise lines where they get stuck. We would add photographs of real arms, with credits, and show key terms on screen during Video 3.
+AI-assisted development supported the implementation of the website and video production. Playwright was used for browser automation, FFmpeg for video processing and Fish Audio for synthetic narration.
+
+During software testing, we identified a visual issue where coordinate frame labels extended beyond the simulator canvas at certain joint angles. Automated browser testing initially detected 32 boundary violations, with a minimum margin of −10.7 pixels.
+
+The issue was resolved by increasing the simulator view range from ±18 cm to ±20 cm without changing the forward kinematics calculations. Regression testing recorded zero boundary violations, and the minimum simulator margin improved to 16.1 pixels.
+
+All 44 automated tests passed, and the final local browser testing reported no failures.
+
+GitHub was used for version control and collaboration. The three educational videos were uploaded to YouTube as unlisted videos, and the website was successfully deployed to Vercel.
+
+Offline testing was conducted with the internet disconnected. All 12 manual checks passed, including local video playback, subtitles, navigation, simulator controls, mathematical equations, Kiro's hints and interactive challenges. This confirms that the core learning activities remain accessible without an internet connection.
+
+## 6.0 Reflection and Limitations
+
+This project demonstrated that effective robotics education requires both technical accuracy and communication appropriate to the audience. Maintaining a shared robot model helped ensure consistency between the videos, mathematical examples and simulator.
+
+However, synthetic narration and illustrated scenes may provide less personal engagement than live demonstrations. Although internal software testing was completed, formal evaluation with learners from the three target audiences has not been conducted.
+
+Future improvements could include collecting learner feedback, adding real-world demonstrations and providing additional language options.
+
+## 7.0 Conclusion
+
+RoboJourney combines robotics education, interactive learning and software engineering into one accessible platform. Through this project, we gained experience in adapting technical knowledge, developing educational resources, testing software and deploying a learning platform for community outreach.
 
 ## Acknowledgments
 
-Thanks to [TODO: teaching team] and [TODO: testers, if any]. Narration was generated with fish.audio.
-
-## References
-
-Members to verify each reference, edition and page number before submission.
-
-1. Craig, J. J. *Introduction to Robotics: Mechanics and Control*. Pearson. Forward kinematics and homogeneous transforms. [TODO: verify edition]
-2. Lynch, K. M. and Park, F. C. *Modern Robotics: Mechanics, Planning, and Control*. Cambridge University Press, 2017. Rigid-body transforms and frame composition. [TODO: verify]
-3. KaTeX 0.16.11, the maths typesetting library bundled in `assets/vendor/katex/`. MIT licence.
-4. Playwright 1.49.1, the headless browser used to capture frames and test the site. Version as set in the project Dockerfile.
-5. FFmpeg, used to join frames and audio into MP4 files. [TODO: verify version]
-6. fish.audio text-to-speech, used for narration. [TODO: verify free-tier terms of use]
+We would like to thank Ts. Dr. Nazleen Syahira Binti Mohd Suhaimi for her guidance throughout this project. We also acknowledge the collective efforts of our group members and the software tools that supported the development of RoboJourney.
