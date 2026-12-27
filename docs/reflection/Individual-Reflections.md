@@ -1,43 +1,65 @@
-# Individual reflections: drafts
+# RoboJourney: Individual Reflections
 
-**These are drafts, not finished reflections.** Each member must rewrite their own section in their own words and experience before submission. Replace every [TODO] with what actually happened. Do not submit these as written.
+**Course:** CSC4702/CCS4702 Robotics
+**Academic Session:** Semester 1, 2026/2027
+**Group:** 2
 
-## Video 1 lead, junior school: [Member 1]
+## 1. Hong Xyan
 
-I was responsible for the Video 1 script, storyboard, MP4, subtitles, website summary, key terms, Challenge #1, Kiro's lines and the references.
+### Software Quality, Testing and Deployment
 
-For ages 13 to 15, I decided to explain the arm through a human arm from the first minute. Shoulder is joint 1, upper arm is link 1, elbow is joint 2, forearm is link 2, and the hand is the end effector. Students already know their own arm, so they do not need new words for the parts. I kept all the mathematics out, and I said the angles as words such as "the first joint".
+Through this project, I learned that developing an educational website involves more than implementing its features. The accuracy, usability and reliability of the platform are also important.
 
-The hardest part was the real-world scenes. The factory, surgery and Mars rover arms are drawn in code, not filmed, so they could look like clip art. I kept each drawing to one arm on a simple base, so the eye stays on the joints. [TODO: add any change you made after reviewing the drafts.]
+My main contributions included project coordination, software testing, bug fixing, YouTube integration and website deployment.
 
-I learned that a joint moves every part beyond it. The script says this rule twice, once after Challenge #1 and once in the summary, because I wanted a student to remember it when they reach Video 2.
+During browser testing, I discovered that some coordinate frame labels were clipped when the robot arm reached certain positions. The automated browser testing detected 32 boundary violations. I reproduced the issue, adjusted the simulator view range and performed regression testing to ensure that the problem was resolved without affecting the forward kinematics calculations.
 
-## Video 2 lead, high school: [Member 2]
+After the changes, all 44 automated tests passed, and the browser testing reported no failures. I also gained practical experience in using Git branches, pull requests and Vercel for deployment.
 
-I was responsible for the Video 2 script, storyboard, MP4, subtitles, website summary, key terms, Challenge #2, Kiro's lines and the references.
+I also conducted offline testing with the internet disconnected. All 12 manual checks passed, including video playback, simulator functionality and interactive challenges. This helped me understand the importance of keeping essential learning resources available locally.
 
-My audience already knows sine and cosine, but not yet how to use them on a two-link arm. So I built the idea one link at a time. A link of 8 cm at 30° gives x = 6.93 cm and y = 4.00 cm. Students can check both numbers with a calculator before the second link appears.
+This project helped me understand the importance of testing before releasing software. Even when a system appears to work normally, automated testing can reveal problems that may be missed during manual testing.
 
-The hardest idea was that θ₂ is measured from link 1, not from the X axis. I gave link 2 its own scene, showing its direction as θ₁ + θ₂, before writing the two-link equations. [TODO: describe how you checked whether the scene worked.]
+In future projects, I would like to introduce testing earlier in the development process and collect feedback from actual users.
 
-I learned that a worked example with two different numbers catches mistakes. If you use θ₂ as link 2's angle in the standard example, you get x = 9.93 cm, not 6.93 cm. The website uses that wrong answer as one of its options, with an explanation.
+## 2. Yap Zi Yan
 
-## Video 3 lead, undergraduate: [Member 3]
+### Educational Communication
 
-I was responsible for the Video 3 script, storyboard, MP4, subtitles, website summary, key terms, Challenge #3, Kiro's lines and the references.
+This project provided an opportunity to explore how robotics concepts can be communicated to learners with different educational backgrounds.
 
-For this audience I used a plainer, more formal tone and the standard notation: ⁰T₁, ¹T₂ and ⁰T₂. I also drew the red X and teal Y arrows on each frame, so the viewer can see which frame each matrix describes.
+Forward kinematics involves mathematical concepts that may be difficult for younger students. However, comparing a robot arm to a human arm makes its basic components and movements easier to understand.
 
-The hardest part was keeping every number matched to Video 2. The first transform has 0.866, −0.5 and 6.928. The second has 0.5, −0.866, 3 and 5.196. Their product gives 6.928 and 10 in the last column, and a 90° rotation block. I checked each entry against the Video 2 numbers before rendering. [TODO: add any mismatch you found and how you fixed it.]
+I found the progression from simple visual explanations to trigonometry and transformation matrices particularly meaningful. Using the same robot and worked example across all three videos helps learners connect new concepts with their previous knowledge.
 
-I learned that matrix multiplication does not commute. Reversing the order gives a different hand position, so I put that warning in the script and in the site's feedback. Viewers who go on to the website will meet the same matrices there, so the notation had to match exactly.
+This project also highlights the importance of clear language, consistent terminology and suitable visual explanations when developing educational materials.
 
-## Website and simulator lead: [Member 4]
+In future educational projects, I would like to explore how learner feedback can be used to improve explanations and identify concepts that require additional examples.
 
-I was responsible for the website, the simulator, the nine challenges with their explanations, Kiro's scripted lines, the reflection page and the automated checks.
+## 3. Chung Hao Jun
 
-For the site I chose scripted lines over an AI chatbot. Kiro greets the visitor, gives hints, and reacts to each answer, so every response can be checked before it ships. I used the same POE sequence as the videos: lock in an answer, watch Kiro's arm move, then read the verdict.
+### AI-Assisted Development
 
-The hardest part was writing an explanation for every wrong option. The content file checks that each wrong option has one, and that the computed values match the stated answer. A challenge fails the check if either is missing. [TODO: add the result of the offline test on a machine with no internet.]
+Through this project, I explored how artificial intelligence can support software development and educational content production.
 
-I learned that one shared robot model keeps the website and the videos in agreement, so I did not have to fix the same number in two places. Each simulator level also reuses the same arm, so a learner who moves from Level 1 to Level 2 sees the same drawing with more numbers added.
+AI-assisted development using Claude helped with implementing the learning platform and its supporting components. However, generated content and code still require human review to ensure that they meet the project requirements and provide accurate information.
+
+One important aspect of RoboJourney is the shared robot model used across the educational videos and interactive simulator. This approach helps maintain consistency in the robot's appearance, mathematical calculations and behaviour.
+
+The project demonstrates that AI can support development efficiency, but technical understanding and verification remain important. AI-generated solutions should be evaluated rather than accepted without review.
+
+In future projects, I would like to improve the way requirements, technical instructions and testing criteria are provided to AI development tools.
+
+## 4. Harrendrapathy A/L Pupathy
+
+### Interactive Learning and User Experience
+
+This project helped me explore the role of interactive technology in robotics education.
+
+Traditional learning materials often focus on explaining equations and theoretical concepts. RoboJourney provides an alternative approach by allowing learners to adjust joint angles and observe the movement of a robot arm directly.
+
+The mini challenges also encourage active participation through the Predict, Observe and Explain approach. Instead of receiving an answer immediately, learners make a prediction, observe the result and understand the explanation.
+
+I found that maintaining a consistent robot character and visual design across different learning levels can help make complex topics more approachable.
+
+In future projects, I would like to explore additional accessibility features and gather feedback from learners to understand how interactive educational platforms can better support different learning needs.

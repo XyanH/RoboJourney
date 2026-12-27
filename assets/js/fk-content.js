@@ -15,7 +15,6 @@
   if (!K) throw new Error('kiro.js must load before fk-content.js');
 
   var CONFIG = {
-    // The one place for placeholder links. Replace each TODO with the unlisted
     // YouTube link once the owner uploads the final MP4s. Pages read these at load.
     youtube: {
       1: 'https://youtu.be/BddEhQIajgw',
