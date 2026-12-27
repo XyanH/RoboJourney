@@ -8,8 +8,9 @@
 const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright');
+const { pathToFileURL } = require('node:url');
 
-const ROOT = '/work';
+const ROOT = path.resolve(__dirname, '..');
 const SHOTS = path.join(ROOT, 'site-tests', 'screenshots');
 const PAGES = [
   'index.html',
@@ -47,7 +48,7 @@ async function openPage(ctx, rel, problems) {
     // A video that is still being rendered can be unreadable. The page must then show its message, checked below.
     if (!r.url().endsWith('.mp4')) problems.push('request failed: ' + r.url());
   });
-  await page.goto('file://' + ROOT + '/' + rel, { waitUntil: 'load', timeout: 15000 });
+  await page.goto(pathToFileURL(path.join(ROOT, rel)).href, {waitUntil: 'load', timeout: 15000});
   await page.waitForTimeout(700);
   return page;
 }
@@ -186,7 +187,8 @@ async function checkLayout(browser, vp, scale) {
   try {
     page = await ctx.newPage();
     page.on('pageerror', (e) => problems.push('pageerror: ' + e.message));
-    await page.goto('file://' + ROOT + '/simulator/index.html', { waitUntil: 'load', timeout: 15000 });
+    await page.goto(
+  pathToFileURL(path.join(ROOT, 'simulator/index.html')).href,{ waitUntil: 'load', timeout: 15000 });
     await page.locator('[data-fk-sim] canvas').first().waitFor({ state: 'attached', timeout: 15000 });
     await page.waitForTimeout(300);
     const measure = () => page.evaluate(() => {
@@ -348,7 +350,11 @@ async function shotViewPoses(browser) {
 
 async function main() {
   fs.mkdirSync(SHOTS, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(
+    process.env.BROWSER_CHANNEL
+        ? { channel: process.env.BROWSER_CHANNEL }
+        : {}
+  );
   try {
     for (const vp of VIEWPORTS) {
       const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: 1 });

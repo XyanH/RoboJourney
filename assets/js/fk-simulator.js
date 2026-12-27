@@ -21,9 +21,9 @@
   'use strict';
 
   var SIZE = 600;                    // logical canvas size; the backing store is this x devicePixelRatio
-  // The base sits at the canvas centre and the view spans +/-18 cm. The arm reaches 14 cm, and the
+  // The base sits at the canvas centre and the view spans +/-20 cm. The arm reaches 14 cm, and the
   // level 3 frame arrows at the hand reach 16.6 cm, so the view must be wider than the reach.
-  var VIEW_HALF_CM = 18;
+  var VIEW_HALF_CM = 20;
   var ORIGIN = SIZE / 2;             // canvas pixel of the base (world 0, 0)
   var SCALE = SIZE / (2 * VIEW_HALF_CM); // px per cm
   var REACH_CM = 14;                 // L1 8 + L2 6
