@@ -1,0 +1,23 @@
+# Video production files
+production/
+
+# Documentation and report drafts
+docs/
+
+# Automated testing
+tests/
+site-tests/
+
+# Docker configuration
+Dockerfile
+docker-compose.yml
+
+# Local dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+
+# Development documentation
+README.md
