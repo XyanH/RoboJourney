@@ -240,7 +240,7 @@
       id: 'L3-3',
       level: 3,
       source: 'new',
-      question: "Which equation gives the end effector's transformation for the two-link arm? (0T1 is the shoulder frame in the base frame. 1T2 is the elbow frame in the shoulder frame.)",
+      question: "Which equation gives the end effector's transformation for the two-link arm? (0T1 is the elbow frame in the base frame. 1T2 is the hand frame in the elbow frame.)",
       start: { theta1: 0, theta2: 0 },
       demo: { theta1: 30, theta2: 60 },
       options: [
@@ -299,7 +299,7 @@
       wrong: []
     },
     sim: {
-      greet: "Drag my joints. I'll tell you where my hand is as you go.",
+      greet: "Move the sliders. I'll tell you where my hand is as you go.",
       hints: ['Try the standard example first. Then move only the elbow and see which part of me moves.', 'Set the Level switch to 2 to see the sine and cosine equations for my hand.'],
       right: [],
       wrong: []
