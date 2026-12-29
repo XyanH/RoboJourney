@@ -170,12 +170,12 @@
 
           // Right-angled triangle sides, with their names beside them, clear of the axis numbers
           if (T.started('s3') && grow >= 1) {
-            c.line([[fullTip.x, fullTip.y], [fullTip.x, O.y]], { color: K.COLORS.muted, width: 4, dash: [12, 10], kind: 'guide', name: 'x side' });
-            c.text('x', fullTip.x + 26, (fullTip.y + O.y) / 2, { align: 'left', size: 30, color: K.COLORS.ink });
+            c.line([[fullTip.x, fullTip.y], [O.x, fullTip.y]], { color: K.COLORS.muted, width: 4, dash: [12, 10], kind: 'guide', name: 'x side' });
+            c.text('x', (O.x + fullTip.x) / 2, fullTip.y - 28, { align: 'center', size: 30, color: K.COLORS.ink });
           }
           if (T.started('s4') && grow >= 1) {
-            c.line([[fullTip.x, fullTip.y], [O.x, fullTip.y]], { color: K.COLORS.muted, width: 4, dash: [12, 10], kind: 'guide', name: 'y side' });
-            c.text('y', (O.x + fullTip.x) / 2, fullTip.y - 28, { align: 'center', size: 30, color: K.COLORS.ink });
+            c.line([[fullTip.x, fullTip.y], [fullTip.x, O.y]], { color: K.COLORS.muted, width: 4, dash: [12, 10], kind: 'guide', name: 'y side' });
+            c.text('y', fullTip.x + 26, (fullTip.y + O.y) / 2, { align: 'left', size: 30, color: K.COLORS.ink });
           }
         },
       },
